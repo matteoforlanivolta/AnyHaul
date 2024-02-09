@@ -11,9 +11,9 @@ Anything you need, Anywhere you need it.
 
 `#5271ff` Blu **Secondario**
 
-`#ffffff` **Terziario**
+`#ffffff` Bianco **Terziario**
 
-`#000000` **Terziario**
+`#000000` Nero **Terziario**
 
 ### Font
 Google Sans
