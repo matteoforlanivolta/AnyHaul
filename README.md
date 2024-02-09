@@ -6,13 +6,13 @@ AnyHaul
 Anything you need, Anywhere you need it.
 
 ## Colori del brand
-#4b9cfe Azzurro (PRINCIPALE)
+`#4b9cfe` Azzurro **Principale**
 
-#5271ff Blu (SECONDARIO)
+`#5271ff` Blu **Secondario**
 
-Bianco (Terziario)
+`#ffffff` **Terziario**
 
-Nero (Terziario)
+`#000000` **Terziario**
 
 ## Font
 Google Sans
