@@ -1,4 +1,4 @@
-# Progetto della classe 4ID per la Zucchetti.
+# Progetto del team FALAG della classe 4ID per la zucchetti
 
 ## Nome e Slogan
 AnyHaul
