@@ -1,14 +1,18 @@
-Progetto della classe 4ID per la Zucchetti.
+# Progetto della classe 4ID per la Zucchetti.
 
-# Nome e Slogan
-> AnyHaul
-> Anything you need, Anywhere you need it.
+## Nome e Slogan
+AnyHaul
 
-# Colori del brand
-> #4b9cfe Azzurro
-> #5271ff Blu 
-> Bianco
-> Nero
+Anything you need, Anywhere you need it.
 
-# Font
-> Google Sans
+## Colori del brand
+#4b9cfe Azzurro
+
+#5271ff Blu
+
+Bianco
+
+Nero
+
+## Font
+Google Sans
