@@ -1,8 +1,17 @@
 :root {
     --theme-light: #F6FAFF;
     --theme-mid: #CEE4FF;
+    --theme-sidebar: #EDF5FF;
     --theme-full: #70B0FF;
+    --brand-1: #4b9cfe;
     --brand-2: #5271ff;
+    --brand-3: #ffffff;
+    --brand-4: #000000;
+
+    --header-height: 10vh;
+    
+    --sidebar-width: 33%;
+    --sidebar-height-mob: 16vh;
 }
 
 @font-face {
@@ -17,8 +26,10 @@
 }
 
 body {
+    height: 100vh;
     margin: 0;
     padding: 0;
+    overflow: hidden;
 }
 
 .HeaderIcon {
@@ -52,6 +63,15 @@ body {
     width: 5vh;
     height: 5vh;
     background-color: var(--theme-mid);
+    transition: background-color .2s ease-in-out;
+}
+
+.HeaderButton:hover {
+    background-color: var(--theme-full);
+}
+
+.HeaderButton:hover > .HeaderIcon {
+    color: var(--theme-mid);
 }
 
 #Header{
@@ -63,9 +83,42 @@ body {
     font-size: 30pxi;
     background-color: var(--theme-light);
     max-width: 100%;
-    height: 10vh;
+    height: var(--header-height);
     padding-left: 1vw;
     padding-right: 1vw;
     border-bottom-left-radius: 30px;
     border-bottom-right-radius: 30px;
+    z-index: 2;
+}
+
+#Sidebar {
+    height: calc(100vh - var(--header-height));
+    width: var(--sidebar-width);
+    background-color: var(--theme-sidebar);
+    top: 0;
+    left: 0;
+    z-index: -1;
+    overflow: hidden !important;
+
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    padding-top: 0;
+    padding-bottom: 0;
+    gap: 10px;
+}
+
+/* Versione "responsiva" (mobile) del CSS */
+@media only screen and (max-width: 600px) {
+    #Sidebar {
+        position: fixed;
+        width: 100%;
+        height: var(--sidebar-height-mob);
+        top: calc(100% - var(--sidebar-height-mob));
+        left: 0;
+        bottom: 0;
+        z-index: 2;
+        border-top-left-radius: 30px;
+        border-top-right-radius: 30px;
+    }
 }
