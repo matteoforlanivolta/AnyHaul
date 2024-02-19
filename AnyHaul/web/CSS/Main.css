@@ -24,6 +24,11 @@
 @font-face {
     font-family: GoogleSans;
     src: url(../Fonts/ProductSans-Bold.ttf);
+    font-weight: bold;
+}
+@font-face {
+    font-family: GoogleSans;
+    src: url(../Fonts/ProductSans-Medium.ttf);
 }
 
 /*Applicazione di attributi a tutta la pagina*/
@@ -63,6 +68,7 @@ body {
 .HeaderTitleHaul {
     color: var(--brand-2);
 }
+
 .HeaderButton {
     display: flex;
     width: 5vh;
@@ -110,7 +116,7 @@ body {
 /*SIDEBAR*/
 #Sidebar {
     position: fixed;
-    height: 70vh;
+    height: 60vh;
     width: var(--sidebar-width);
     background-color: var(--theme-sidebar);
     top: 15vh;
@@ -130,6 +136,38 @@ body {
 }
 
 
+/*RICHIESTE*/
+#Richieste {
+    padding: 6px;
+    margin-left: 20px;
+
+    border-radius: 10px;
+    background-color: var(--theme-mid);
+}
+#RichiesteTitle {
+    margin: 0;
+
+    font-family: GoogleSans;
+    font-weight: normal;
+    font-size: 20px;
+}
+#RichiesteFreccia {
+    position: absolute;
+    left: 10px;
+
+
+    font-size: 25px;
+    background: none;
+    color: #5272ff00;
+    border: none;
+
+    transition: color .2s ease-in-out;
+}
+#Richieste:hover #RichiesteFreccia {
+    color: #5272ff;
+}
+
+
 /*MAPPA*/
 #map {
     position: fixed;
@@ -138,9 +176,9 @@ body {
     z-index: 0 !important;
 }
 
-
 /* Versione "responsiva" (mobile) del CSS */
 @media only screen and (max-width: 800px) {
+
     #Sidebar {
         position: fixed;
         width: var(--sidebar-width-mob);
@@ -163,6 +201,10 @@ body {
         height: 100%;
     }
 }
+
+
+
+
 
 
 /*Animazioni*/
