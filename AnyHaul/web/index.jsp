@@ -1,3 +1,10 @@
+<%-- 
+    Document   : index
+    Created on : 19 feb 2024, 12:25:30
+    Author     : 5pla7
+--%>
+
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
     <head>
