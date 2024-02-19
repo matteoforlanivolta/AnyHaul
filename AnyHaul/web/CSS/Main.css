@@ -10,6 +10,7 @@
     --shadow-color: #2a3b832d;
 
     --header-height: 8vh;
+    --header-pad: 1vw;
     
     --sidebar-width: 20%;
     --sidebar-height-mob: 16vh;
@@ -37,6 +38,7 @@ body {
     padding: 0;
     overflow: hidden;
     z-index: 0;
+
 }
 
 
@@ -88,18 +90,18 @@ body {
 }
 
 #Header{
-    position: relative;
+    position: fixed;
+    width: calc(100% - var(--header-pad)*2);
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
     font-family: GoogleSans;
-    font-size: 30pxi;
+    font-size: 30px;
     background-color: var(--theme-light);
-    max-width: 100%;
     height: var(--header-height);
-    padding-left: 1vw;
-    padding-right: 1vw;
+    padding-left: var(--header-pad);
+    padding-right: var(--header-pad);
     border-bottom-left-radius: 30px;
     border-bottom-right-radius: 30px;
     z-index: 2 !important;
@@ -135,17 +137,13 @@ body {
 
 #map {
     position: fixed;
-    height: calc(100vh - var(--header-height));
+    height: 100vh;
     width: 100%;
     z-index: 0 !important;
 }
 
 /* Versione "responsiva" (mobile) del CSS */
-@media only screen and (max-width: 600px) {
-    #Header {
-        padding-left: 4vw;
-        padding-right: 4vw;
-    }
+@media only screen and (max-width: 800px) {
 
     #Sidebar {
         position: fixed;
