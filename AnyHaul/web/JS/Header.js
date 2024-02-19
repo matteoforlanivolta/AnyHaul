@@ -9,17 +9,9 @@
 
 // Valore costante con i contenuti dell'header
 // Per comodita' editare separatamente in un editor html
-const headerContents = `<button class="HeaderButton">
-<icon class="HeaderIcon">history</icon>
-</button>
-<button class="HeaderButton">
-<icon class="HeaderIcon">manage_accounts</icon>
-</button>
-<div class="HeaderSpacer">&nbsp;</div>
-<h1 class="HeaderTitle">Any<span class="HeaderTitleHaul">Haul</span></h1>`;
 
 let Header = {
-    init: function() {
+    init: function(contents) {
         for(var i of document.getElementsByTagName("header")) {
             var header = document.createElement("div");
             header.innerHTML = i.innerHTML;
@@ -29,7 +21,7 @@ let Header = {
 
             header.setAttribute("id", "Header");
 
-            header.innerHTML = headerContents;
+            header.innerHTML = contents;
 
             i.replaceWith(header);
         }
@@ -38,5 +30,10 @@ let Header = {
 
 Helpers.onLoad(function() {
     console.log("header: init!");
-    Header.init();
+    Helpers.readFile("/Templates/Header.html", function(res) {
+        if(res != undefined) {
+            Header.init(res);
+            IconLoader.load();
+        }
+    });
 });

@@ -7,34 +7,20 @@
 // Per aggiungere la sidebar ad una pagina aggiungere questo script alla pagina
 // ed inserire un tag sidebar vuoto nel body
 
-// Valore costante con i contenuti della sidebar
-// Per comodita' editare separatamente in un editor html
-// Ovviamente non sono ancora finiti... :p
-const sidebarContent = `<h1>Richieste disponibili</h1>
-<p>Contenuto di prova</p>
-<p>Contenuto di prova</p>
-<p>Contenuto di prova</p>
-<p>Contenuto di prova</p>
-<p>Contenuto di prova</p>
-<p>Contenuto di prova</p>
-<p>Contenuto di prova</p>
-<p>Contenuto di prova</p>
-<p>Contenuto di prova</p>`;
-
 let Sidebar = {
-    init: function() {
+    init: function(content) {
         for(var i of document.getElementsByTagName("sidebar")) {
-            var header = document.createElement("div");
-            header.innerHTML = i.innerHTML;
+            var sidebar = document.createElement("div");
+            sidebar.innerHTML = i.innerHTML;
             for(var a of i.attributes) {
-                header.setAttribute(a.name, a.value);
+                sidebar.setAttribute(a.name, a.value);
             }
 
-            header.setAttribute("id", "Sidebar");
+            sidebar.setAttribute("id", "Sidebar");
 
-            header.innerHTML = sidebarContent;
+            sidebar.innerHTML = content;
 
-            i.replaceWith(header);
+            i.replaceWith(sidebar);
         }
     }
 };
@@ -42,5 +28,10 @@ let Sidebar = {
 
 Helpers.onLoad(function() {
     console.log("sidebar: init!");
-    Sidebar.init();
+    Helpers.readFile("/Templates/Sidebar.html", function(res) {
+        if(res != undefined) {
+            Sidebar.init(res);
+            IconLoader.load();
+        }
+    });
 });

@@ -18,5 +18,18 @@ let Helpers = {
         else if (window.attachEvent) {
           window.attachEvent('onload', fun);
         }
+    },
+    readFile: function(path, cbk) {
+        var result;
+
+        var client = new XMLHttpRequest();
+        client.open('GET', path);
+        client.onreadystatechange = function() {
+            if(client.readyState == 4 && client.status == 200
+                && client.responseText) {
+                cbk(client.responseText);
+            }
+        }
+        client.send();
     }
 }

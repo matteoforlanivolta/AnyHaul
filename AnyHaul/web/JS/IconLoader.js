@@ -13,6 +13,7 @@
 
 let IconLoader = {
     load: function() {
+        document.head.innerHTML += '<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />';
         for(var i of document.getElementsByTagName("*")) {
             if(i.tagName.toLowerCase() == "icon") {
                 var newElem = document.createElement("span");
@@ -28,8 +29,7 @@ let IconLoader = {
     }
 };
 
-Helpers.onLoad(function() {
-    console.log("icons: init!");
-    document.head.innerHTML += '<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />';
-    IconLoader.load();
-});
+// Helpers.onLoad(function() {
+//     console.log("icons: init!");
+//     IconLoader.load();
+// });
