@@ -3,7 +3,7 @@
 <html>
     <head>
         <title>AnyHaul</title>
-        <link rel="icon" type="image/png" href="Logo/Chiaro.png"/>
+        <link rel="icon" type="image/png" href="Logo/IconaTrasparente.png"/>
 
         <link rel="stylesheet" href="CSS/Main.css">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
