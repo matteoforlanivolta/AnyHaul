@@ -1,0 +1,16 @@
+["Viaggio 1"]
+("Farmacia Comunale 4") {
+    lat = 45.30697,
+    long = 9.49563,
+    done = true
+};
+("Carrefour Market STAZIONE") {
+    lat = 45.30917,
+    long = 9.49792,
+    done = false
+};
+("Cazzulani") {
+    lat = 45.31068,
+    long = 9.49921,
+    done = false
+};

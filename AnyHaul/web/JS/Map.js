@@ -2,7 +2,7 @@ let LeaftletMap = {
     init: function() {
         var map = L.map('map', {
             zoomControl: false
-        }).setView([45.3097228, 9.503716], 13);
+        }).setView([45.301075, 9.4165986], 13);
 
         L.tileLayer('https://tiles.stadiamaps.com/tiles/osm_bright/{z}/{x}/{y}{r}.{ext}', {
             minZoom: 0,

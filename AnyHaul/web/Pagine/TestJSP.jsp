@@ -4,6 +4,7 @@
     Author     : 5pla7
 --%>
 
+<%@page import="anyhaul.CoordParser"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="anyhaul.TestClass"%>
 <!DOCTYPE html>
@@ -14,8 +15,10 @@
     </head>
     <body>
         <%
+            String path = application.getRealPath("/");
             TestClass t = new TestClass();
+            CoordParser p = new CoordParser();
         %>
-        <h1><%= t.SayHello() %></h1>
+        <h1><%= p.read(path) %></h1>
     </body>
 </html>
