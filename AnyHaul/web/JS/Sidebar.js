@@ -31,6 +31,7 @@ Helpers.onLoad(function() {
     Helpers.readFile(".//Templates/Sidebar.html", function(res) {
         if(res != undefined) {
             Sidebar.init(res);
+            Gestures.init();
             IconLoader.load();
         }
     });

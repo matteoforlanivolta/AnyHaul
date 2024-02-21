@@ -20,6 +20,7 @@
     --sidebar-padding: 15px;
 }
 
+
 /* Creazione di un font personalizzato */
 @font-face {
     font-family: GoogleSans;
@@ -31,12 +32,14 @@
     src: url(../Fonts/ProductSans-Medium.ttf);
 }
 
+
 /*Applicazione di attributi a tutta la pagina*/
 * {
-    font-family: GoogleSans;
     padding: 0px;
     margin: 0px;
+    font-family: GoogleSans;
 }
+
 
 /*Impostazioni della pagina*/
 body {
@@ -68,7 +71,6 @@ body {
 .HeaderTitleHaul {
     color: var(--brand-2);
 }
-
 .HeaderButton {
     display: flex;
     width: 5vh;
@@ -116,7 +118,8 @@ body {
 /*SIDEBAR*/
 #Sidebar {
     position: fixed;
-    height: 60vh;
+    max-height: 60vh;
+    height: fit-content;
     width: var(--sidebar-width);
     background-color: var(--theme-sidebar);
     top: 15vh;
@@ -134,14 +137,26 @@ body {
     
     animation: 0.6s ease-out SidebarIN;
 }
+#sidebar-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+    border-radius: 20px;
+
+    overflow-y: scroll !important;
+}
+
+#sidebar-content::-webkit-scrollbar {
+    display: none;
+}
 
 
 /*RICHIESTE*/
 #Richieste {
-    padding: 6px;
-    margin-left: 20px;
+    padding: 20px;
 
-    border-radius: 10px;
+    border-radius: 20px;
     background-color: var(--theme-mid);
 }
 #RichiesteTitle {
@@ -150,21 +165,6 @@ body {
     font-family: GoogleSans;
     font-weight: normal;
     font-size: 20px;
-}
-#RichiesteFreccia {
-    position: absolute;
-    left: 10px;
-
-
-    font-size: 25px;
-    background: none;
-    color: #5272ff00;
-    border: none;
-
-    transition: color .2s ease-in-out;
-}
-#Richieste:hover #RichiesteFreccia {
-    color: #5272ff;
 }
 
 
@@ -176,22 +176,25 @@ body {
     z-index: 0 !important;
 }
 
+
 /* Versione "responsiva" (mobile) del CSS */
 @media only screen and (max-width: 800px) {
-
     #Sidebar {
         position: fixed;
         width: var(--sidebar-width-mob);
-        height: var(--sidebar-height-mob);
+        height: fit-content;
         top: calc(100% - var(--sidebar-height-mob));
         left: calc(100vw/2 - var(--sidebar-width-mob) / 2 - var(--sidebar-padding));
+        margin-left: 0;
+        margin-right: 0;
         bottom: 0;
         z-index: 2;
+
         border-top-left-radius: 30px;
         border-top-right-radius: 30px;
         padding-top: var(--sidebar-padding);
-        margin-left: 0;
-        margin-right: 0;
+
+        transition: top 0.25s ease-in-out;
     }
 
     #map {
@@ -201,11 +204,6 @@ body {
         height: 100%;
     }
 }
-
-
-
-
-
 
 /*Animazioni*/
 @keyframes SidebarIN {
