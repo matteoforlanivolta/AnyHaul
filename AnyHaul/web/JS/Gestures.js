@@ -13,27 +13,40 @@ let Gestures = {
     getTouch: function(event) {
         return event.changedTouches[0];
     },
-    handle: function(event) {
-        console.log(event.target);
-
-        var comp = window.getComputedStyle(scrolledElement);
-        var currentHeight = parseFloat(comp.getPropertyValue("height"), 10);
-        var currentTop = parseFloat(comp.getPropertyValue("top"), 10);
-
-        var headerComp = window.getComputedStyle(header);
-        var headerHeight = parseFloat(headerComp.getPropertyValue("height"), 10);
-        
+    openSidebar: function() {
+        if(!isOpen) {
+            var comp = window.getComputedStyle(scrolledElement);
+            var currentHeight = parseFloat(comp.getPropertyValue("height"), 10);
+            var currentTop = parseFloat(comp.getPropertyValue("top"), 10);
+    
+            var headerComp = window.getComputedStyle(header);
+            var headerHeight = parseFloat(headerComp.getPropertyValue("height"), 10);
+    
+            currentTop -= currentHeight - headerHeight;
+            scrolledElement.style.top = currentTop + "px";
+            isOpen = true;
+        }
+    },
+    closeSidebar: function() {
+        if(isOpen) {
+            var comp = window.getComputedStyle(scrolledElement);
+            var currentHeight = parseFloat(comp.getPropertyValue("height"), 10);
+            var currentTop = parseFloat(comp.getPropertyValue("top"), 10);
+    
+            var headerComp = window.getComputedStyle(header);
+            var headerHeight = parseFloat(headerComp.getPropertyValue("height"), 10);
+    
+            currentTop += currentHeight - headerHeight;
+            scrolledElement.style.top = currentTop + "px";
+            isOpen = false;
+        }
+    },
+    handle: function(event) {        
         if(event.target.id == "Sidebar" || event.target.id == "sidebar-title") {
-            if(endY < startY && !isOpen) {
-                currentTop -= currentHeight - headerHeight;
-                console.log(currentTop);
-                console.log(scrolledElement);
-                scrolledElement.style.top = currentTop + "px";
-                isOpen = true;
-            } else if(endY > startY && isOpen) {
-                currentTop += currentHeight - headerHeight;
-                scrolledElement.style.top = currentTop + "px";
-                isOpen = false;
+            if(endY < startY) {
+                Gestures.openSidebar();
+            } else if(endY > startY) {
+                Gestures.closeSidebar();
             }
         }
     },
@@ -47,8 +60,6 @@ let Gestures = {
         console.log(event);
         endX = Gestures.getTouch(event).screenX;
         endY = Gestures.getTouch(event).screenY;
-        console.log("end " + endY);
-        console.log("start " + startY);
         Gestures.handle(event);
     },
     resizeHandler: function() {
@@ -61,6 +72,9 @@ let Gestures = {
             scrolledElement.removeEventListener('touchstart', Gestures.touchStarted, false);
             scrolledElement.removeEventListener('touchend', Gestures.touchEnded, false);
         }
+        Helpers.reloadCSS();
+        Gestures.closeSidebar();
+        scrolledElement.style.top = "";
     },
     init: function() {
         console.log("gestures: init!");

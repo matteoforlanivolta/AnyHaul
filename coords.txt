@@ -1,5 +1,4 @@
-Città di Già Laus Pompeia
-
+CITTA DI LODI
 
 1. Via della Dossenina, 3, 26900 Lodi (LO)
     45.30592, 9.49465
@@ -37,12 +36,4 @@ Città di Già Laus Pompeia
 7. Coop di LODI
     45.30257, 9.48545
 
-
-
--- Tappe più importanti --
-1. Via libertà, 55 già laus Pompeia
-2. Buona pizza Via libertà
-3. Farmacia Gorla Via libertà
-4. Piscina comunale Via vittorio Veneto
-5. La terrazza caffè Via libertà
-6. Scuola materna via M. Cabrini 
+    

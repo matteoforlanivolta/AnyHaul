@@ -38,5 +38,19 @@ let Helpers = {
         }
 
         return false;
+    },
+    // Da https://gist.github.com/Razoxane/5952ecdab0c5ce976e230750306c5d78
+    reloadCSS: function() {
+        const links = document.getElementsByTagName('link');
+            
+        // Filtro i tag link nella pagina per trovare tutti gli stylesheet
+        Array.from(links)
+          .filter(link => link.rel.toLowerCase() === 'stylesheet' && link.href.includes("Main.css"))
+          .forEach(link => {
+            // Forzo il reload della risorsa via HTTP
+            const url = new URL(link.href, location.href);
+            url.searchParams.set('forceReload', Date.now());
+            link.href = url.href;
+        });
     }
 }
