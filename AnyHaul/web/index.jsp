@@ -1,3 +1,6 @@
+<%@page import="anyhaul.CoordTrip"%>
+<%@page import="java.util.List"%>
+<%@page import="anyhaul.CoordParser"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
@@ -25,7 +28,20 @@
     </head>
     <body style="margin: 0">
         <header></header>
-        <sidebar></sidebar>
+        <sidebar>
+            <div id="sidebar-content">
+                <%
+                    String path = application.getRealPath("/");
+                    CoordParser p = new CoordParser();
+                    List<CoordTrip> trips = p.read(path);
+                %>
+                <% for(int i = 0; i < trips.size(); i++) { %>
+                <div id="Richieste">
+                    <h1><%=trips.get(i).getName() %></h1>
+                </div>
+                <% } %>
+            </div>
+        </sidebar>
         <div id="map"></div>
     </body>
 </html>

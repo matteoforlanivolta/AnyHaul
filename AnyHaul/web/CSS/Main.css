@@ -20,6 +20,9 @@
     --sidebar-padding: 15px;
 }
 
+#rloc {
+    display: none !important;
+}
 
 /* Creazione di un font personalizzato */
 @font-face {
@@ -169,22 +172,19 @@ body {
 }
 
 
-/*SCROLLBAR (Erica se ne occuperà a casa)😁👍*/
-/* width */
+/*SCROLLBAR*/
 ::-webkit-scrollbar {
     width: 10px;
 }
-/* Track */
 ::-webkit-scrollbar-track {
-    background: #f1f1f100; 
+    background: none; 
 }  
-/* Handle */
 ::-webkit-scrollbar-thumb {
-    background: var(--shadow-color); 
+    border-radius: 20px;
+    background: rgb(255, 255, 255); 
 } 
-/* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--shadow-color); 
+    background: white; 
 }
 
 

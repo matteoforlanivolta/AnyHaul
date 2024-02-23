@@ -22,8 +22,10 @@ let Helpers = {
     readFile: function(path, cbk) {
         var result;
 
+        var realPath = Helpers.getScriptPath() + path;
+
         var client = new XMLHttpRequest();
-        client.open('GET', path);
+        client.open('GET', realPath);
         client.onreadystatechange = function() {
             if(client.readyState == 4 && client.status == 200
                 && client.responseText) {
@@ -52,5 +54,17 @@ let Helpers = {
             url.searchParams.set('forceReload', Date.now());
             link.href = url.href;
         });
+    },
+    getScriptPath: function() {
+        var attr = document.getElementById("rloc");
+        console.log(attr);
+        var ret;
+        if(attr == undefined) {
+            ret = "./";
+        } else {
+            ret = attr.innerText;
+        }
+
+        return ret;
     }
 }

@@ -1,16 +1,9 @@
 ["Viaggio 1"]
-("Farmacia Comunale 4") {
-    lat = 45.30697,
-    long = 9.49563,
-    done = true
-};
-("Carrefour Market STAZIONE") {
-    lat = 45.30917,
-    long = 9.49792,
-    done = false
-};
-("Cazzulani") {
-    lat = 45.31068,
-    long = 9.49921,
-    done = false
-};
+("Farmacia Comunale 4", 45.30697, 9.49563, true)
+("Carrefour Market STAZIONE", 45.30917, 9.49792, false)
+("Cazzulani", 45.31068, 9.49921, false)
+
+["Viaggio 2"]
+("Farmacia Casdadomunale 4asdj sf", 45.30697, 9.49563, true)
+("Carrefour Market STAZIONE", 45.30917, 9.49792, false)
+("Cazzulani", 45.31068, 9.49921, false)

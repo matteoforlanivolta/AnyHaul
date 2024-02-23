@@ -18,7 +18,7 @@ let Sidebar = {
 
             sidebar.setAttribute("id", "Sidebar");
 
-            sidebar.innerHTML = content;
+            sidebar.innerHTML = content + sidebar.innerHTML;
 
             i.replaceWith(sidebar);
         }
@@ -28,7 +28,7 @@ let Sidebar = {
 
 Helpers.onLoad(function() {
     console.log("sidebar: init!");
-    Helpers.readFile(".//Templates/Sidebar.html", function(res) {
+    Helpers.readFile("/Templates/Sidebar.html", function(res) {
         if(res != undefined) {
             Sidebar.init(res);
             Gestures.init();

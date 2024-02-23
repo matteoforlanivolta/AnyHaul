@@ -30,7 +30,7 @@ let Header = {
 
 Helpers.onLoad(function() {
     console.log("header: init!");
-    Helpers.readFile(".//Templates/Header.html", function(res) {
+    Helpers.readFile("/Templates/Header.html", function(res) {
         if(res != undefined) {
             Header.init(res);
             IconLoader.load();
