@@ -29,7 +29,7 @@ public class CoordTrip {
     }
     
     public void removeLast() {
-        stops.removeLast();
+        stops.remove(stops.size()-1);
     }
     
     public void removeAt(int index) {
