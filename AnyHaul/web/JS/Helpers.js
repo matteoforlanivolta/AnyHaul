@@ -16,7 +16,7 @@ let Helpers = {
         } 
         // Microsoft
         else if (window.attachEvent) {
-          window.attachEvent('onload', fun);
+            window.attachEvent('onload', fun);
         }
     },
     readFile: function(path, cbk) {

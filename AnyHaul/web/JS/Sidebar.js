@@ -30,6 +30,7 @@ Helpers.onLoad(function() {
     console.log("sidebar: init!");
     Helpers.readFile("/Templates/Sidebar.html", function(res) {
         if(res != undefined) {
+            // alert(res);
             Sidebar.init(res);
             Gestures.init();
             IconLoader.load();

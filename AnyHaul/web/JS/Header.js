@@ -34,6 +34,7 @@ Helpers.onLoad(function() {
         if(res != undefined) {
             Header.init(res);
             IconLoader.load();
+            Relocator.init();
         }
     });
 });

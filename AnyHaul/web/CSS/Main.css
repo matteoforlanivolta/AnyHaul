@@ -114,6 +114,10 @@ body {
     animation: 0.4s ease-out HeaderIN;
 }
 
+.HeaderLink {
+    text-decoration: none;
+}
+
 
 /*SIDEBAR*/
 #Sidebar {
