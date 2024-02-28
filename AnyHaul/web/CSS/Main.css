@@ -157,13 +157,32 @@ body {
 
     border-radius: 20px;
     background-color: var(--theme-mid);
+
+    transition: background-color 0.25s ease-in-out;
+
+    webkit-user-select: none; /* Safari */
+    -ms-user-select: none; /* IE 10 and IE 11 */
+    user-select: none; /* Standard syntax */
 }
+
+#Richieste:hover {
+    background-color: var(--theme-full);
+}
+
+#Richieste:active {
+    background-color: var(--theme-light);
+}
+
 #RichiesteTitle {
     margin: 0;
 
     font-family: GoogleSans;
     font-weight: normal;
     font-size: 20px;
+
+    webkit-user-select: none; /* Safari */
+    -ms-user-select: none; /* IE 10 and IE 11 */
+    user-select: none; /* Standard syntax */
 }
 
 

@@ -4,8 +4,11 @@
  */
 package anyhaul;
 
+import org.json.*;
 import java.util.ArrayList;
 import java.util.List;
+
+import org.apache.commons.text.StringEscapeUtils;
 
 /**
  *
@@ -38,5 +41,26 @@ public class CoordTrip {
     
     public CoordStop[] getStops() {
         return stops.toArray(new CoordStop[0]);
+    }
+    
+    public String toJson() {
+        JSONObject obj = new JSONObject();
+        obj.put("name", this.name);
+        
+        JSONArray jsonStops = new JSONArray();
+        
+        for(int i = 0; i < stops.size(); i++) {
+            JSONObject objStop = new JSONObject();
+            objStop.put("name", stops.get(i).getName());
+            objStop.put("lat", stops.get(i).getLatitude());
+            objStop.put("long", stops.get(i).getLongitude());
+            objStop.put("done", stops.get(i).isDone());
+            
+            jsonStops.put(objStop);
+        }
+        
+        obj.put("stops", jsonStops);
+        
+        return StringEscapeUtils.escapeEcmaScript(obj.toString());
     }
 }

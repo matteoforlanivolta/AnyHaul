@@ -1,3 +1,4 @@
+<%@page import="java.util.ArrayList"%>
 <%@page import="anyhaul.CoordTrip"%>
 <%@page import="java.util.List"%>
 <%@page import="anyhaul.CoordParser"%>
@@ -16,6 +17,8 @@
         <script type="text/javascript" src="JS/Sidebar.js"></script>
         <script type="text/javascript" src="JS/Gestures.js"></script>
         <script type="text/javascript" src="JS/Relocator.js"></script>
+        <script type="text/javascript" src="JS/Types.js"></script>      
+        <script type="text/javascript" src="JS/Server.js"></script>
         <!--Leaflet-->
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
             integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
@@ -32,12 +35,22 @@
         <sidebar>
             <div id="sidebar-content">
                 <%
+                    // Lettura e parsing del file delle fermate
                     String path = application.getRealPath("/");
                     CoordParser p = new CoordParser();
                     List<CoordTrip> trips = p.read(path);
+                    
+                    // Array di stringe JSON per accesso più semplice da JS
+                    List<String> tripJSONs = new ArrayList<String>();
+                    for(int i = 0; i < trips.size(); i++) {
+                        tripJSONs.add(trips.get(i).toJson());
+                    }
                 %>
+                <script>
+                    var trips = JSON.parse("<%=tripJSONs %>");
+                </script>
                 <% for(int i = 0; i < trips.size(); i++) { %>
-                <div id="Richieste">
+                <div onclick="Server.init(<%=i %>)" id="Richieste">
                     <p id="RichiesteTitle"><%=trips.get(i).getName() %></p>
                 </div>
                 <% } %>
