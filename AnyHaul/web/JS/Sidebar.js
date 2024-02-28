@@ -9,22 +9,9 @@
 
 let Sidebar = {
     init: function(content) {
-        for(var i of document.getElementsByTagName("sidebar")) {
-            var sidebar = document.createElement("div");
-            sidebar.innerHTML = i.innerHTML;
-            for(var a of i.attributes) {
-                sidebar.setAttribute(a.name, a.value);
-            }
-
-            sidebar.setAttribute("id", "Sidebar");
-
-            sidebar.innerHTML = content + sidebar.innerHTML;
-
-            i.replaceWith(sidebar);
-        }
+        Helpers.loadTemplate("sidebar", "Sidebar", content);
     }
 };
-
 
 Helpers.onLoad(function() {
     console.log("sidebar: init!");

@@ -9,7 +9,12 @@ var endY = 0;
 
 var isOpen = false;
 
+var targets;
+
 let Gestures = {
+    getIsOpen: function() {
+        return isOpen;
+    },
     getTouch: function(event) {
         return event.changedTouches[0];
     },
@@ -42,7 +47,7 @@ let Gestures = {
         }
     },
     handle: function(event) {        
-        if(event.target.id == "Sidebar" || event.target.id == "sidebar-title") {
+        if(targets.includes(event.target.id)) {
             if(endY < startY) {
                 Gestures.openSidebar();
             } else if(endY > startY) {
@@ -76,11 +81,29 @@ let Gestures = {
         Gestures.closeSidebar();
         scrolledElement.style.top = "";
     },
-    init: function() {
+    init: function(elem, gestureTargets) {
+        if(elem == undefined) {
+            elem = "Sidebar"
+        }
+        if(gestureTargets == undefined) {
+            targets = ["Sidebar", "sidebar-title"];
+        } else {
+            targets = gestureTargets;
+        }
+        console.log(elem);
+        console.log(gestureTargets);
+
         console.log("gestures: init!");
-        scrolledElement = document.getElementById("Sidebar");
+        scrolledElement = document.getElementById(elem);
         header = document.getElementById("Header");
         Gestures.resizeHandler();
         window.onresize = Gestures.resizeHandler;
+    },
+    destroy: function() {
+        console.log("gestures: destroy!");
+        window.onresize = undefined;
+        scrolledElement.removeEventListener('touchstart', Gestures.touchStarted, false);
+        scrolledElement.removeEventListener('touchend', Gestures.touchEnded, false);
+        isOpen = false;
     }
 };

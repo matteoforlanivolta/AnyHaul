@@ -66,5 +66,35 @@ let Helpers = {
         }
 
         return ret;
+    },
+    loadTemplate: function(replace, id, content) {
+        for(var i of document.getElementsByTagName(replace)) {
+            var newView = document.createElement("div");
+            newView.innerHTML = i.innerHTML;
+            for(var a of i.attributes) {
+                newView.setAttribute(a.name, a.value);
+            }
+
+            newView.setAttribute("id", id);
+
+            newView.innerHTML = content + newView.innerHTML;
+
+            i.replaceWith(newView);
+        }
+    },
+    replaceTemplate: function(id, newid, content) {
+        var i = document.getElementById(id);
+
+        var newView = document.createElement("div");
+        newView.innerHTML = i.innerHTML;
+        for(var a of i.attributes) {
+            newView.setAttribute(a.name, a.value);
+        }
+
+        newView.setAttribute("id", newid);
+
+        newView.innerHTML = content;
+
+        i.replaceWith(newView);
     }
 }

@@ -141,6 +141,29 @@ body {
     
     animation: 0.6s ease-out SidebarIN;
 }
+
+#TripSidebar {
+    position: fixed;
+    max-height: 60vh;
+    height: fit-content;
+    width: var(--sidebar-width);
+    background-color: var(--theme-sidebar);
+    top: 15vh;
+    left: 2vw;
+    z-index: 1;
+    overflow: hidden !important;
+
+    display: flex;
+    flex-direction: column;
+    padding: var(--sidebar-padding);
+    bottom: var(--header-height);
+    gap: 10px;
+    border-radius: 20px;
+    box-shadow: 5px 6px 10px 0 var(--shadow-color);
+    
+    animation: 0.6s ease-out SidebarIN;
+}
+
 #sidebar-content {
     display: flex;
     flex-direction: column;
@@ -149,6 +172,12 @@ body {
     border-radius: 20px;
 
     overflow-y: scroll !important;
+}
+
+.Sidebar-Icon {
+    color: var(--theme-full);
+    width: 10px;
+    height: 10px;
 }
 
 /*RICHIESTE*/
@@ -179,6 +208,22 @@ body {
     font-family: GoogleSans;
     font-weight: normal;
     font-size: 20px;
+
+    webkit-user-select: none; /* Safari */
+    -ms-user-select: none; /* IE 10 and IE 11 */
+    user-select: none; /* Standard syntax */
+}
+
+#RichiesteContainer {
+    display: flex;
+    flex-direction: row;
+
+    padding: 20px;
+
+    gap: 20px;
+
+    border-radius: 20px;
+    background-color: var(--theme-mid);
 
     webkit-user-select: none; /* Safari */
     -ms-user-select: none; /* IE 10 and IE 11 */
