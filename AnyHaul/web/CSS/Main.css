@@ -240,6 +240,42 @@ body {
 }
 
 
+/*PAGINA DEL PROFILO*/
+.Profilo{
+    bottom: 5%;
+    border-radius: 15px;
+    left: 7%;
+    height: 75%;
+    width: 86%;
+    position: fixed;
+    background-color: var(--theme-light);
+    animation: 0.3s ease-out ProfiloIN;
+}
+.ProfiloImage{
+    top: -55px;
+    left: 34%;
+    position: absolute;
+    width: 110px;
+}
+.ProfiloTitolo{
+    width: 200px;
+    font-size: 26px;
+    top: -34px;
+    position: absolute;
+    left: 43%;
+}
+.ProfiloSottoTitolo{
+    width: 200px;
+    font-size: 16px;
+    top: 4px;
+    position: absolute;
+    left: 43%;
+}
+.ProfiloTitoloVar{
+    color: var(--brand-2);
+}
+
+
 /*SCROLLBAR*/
 ::-webkit-scrollbar {
     width: 10px;
@@ -308,5 +344,13 @@ body {
     }
     100% {
       transform: translateY(0);
+    }
+}
+@keyframes ProfiloIN {
+    0% {
+        transform: translateY(100%);
+    }
+    100% {
+        transform: translateY(0);
     }
 }
