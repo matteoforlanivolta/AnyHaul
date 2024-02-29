@@ -14,6 +14,10 @@
     <body style="margin: 0">
         <div id="rloc">../</div>
         <header></header>
-        <h1>ACCOUNT!!! DI ANYHOLE</h1>
+        <div class="Profilo">
+            <img class="ProfiloImage" src="../Logo/Profilo.png" alt="Foto profilo">
+            <h1 class="ProfiloTitolo">Ciao, <span class="ProfiloTitoloVar">Francesco</span></h1>
+            <h2 class="ProfiloSottoTitolo"><span class="ProfiloTitoloVar">Hauler</span> dal 8 Marzo 2024</h2>
+        </div>
     </body>
 </html>
