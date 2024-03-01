@@ -24,10 +24,15 @@ var isOpen = false;
 
 var targets;
 
+var prevHeight;
+
 let Gestures = {
     // Per riportare ad altri script lo stato dell'apertura della sidebar
     getIsOpen: function() {
         return isOpen;
+    },
+    setIsOpen: function(val) {
+        isOpen = val;
     },
     // Ottiene lo stato del tocco touchscreen "osservato"
     getTouch: function(event) {
@@ -46,6 +51,8 @@ let Gestures = {
             var headerComp = window.getComputedStyle(header);
             var headerHeight = parseFloat(headerComp.getPropertyValue("height"), 10);
     
+            prevHeight = currentHeight;
+
             // Scrollare la sidebar in base all'altezza dell'header e l'altezza della sidebar
             currentTop -= currentHeight - headerHeight;
             // Aggiungere "px" per rendere felice l'interpete CSS
@@ -98,6 +105,17 @@ let Gestures = {
         endY = Gestures.getTouch(event).screenY;
         Gestures.handle(event);
     },
+    fixSize: function() {
+        console.log("current: " + scrolledElement.offsetHeight);
+        console.log("prev: " + prevHeight);
+        console.log("top: " + scrolledElement.style.top);
+
+        if(scrolledElement.style.offsetHeight > prevHeight) {
+            scrolledElement.style.top = scrolledElement.offsetHeight - prevHeight;
+        } else {
+            scrolledElement.style.top = prevHeight - scrolledElement.offsetHeight;
+        }
+    },
     // Callback per gli eventi di ridimensionamento della pagina/finestra
     resizeHandler: function() {
         // Se siamo in dimensione mobile, abilitare le gesture
@@ -113,10 +131,12 @@ let Gestures = {
         }
 
         // Ricarico il CSS per computare le dimensioni correttamente
-        Helpers.reloadCSS();
         // Reset della sidebar
-        Gestures.closeSidebar();
-        scrolledElement.style.top = "";
+        //Gestures.closeSidebar();
+    },
+    resizeEvent: function() {
+        Gestures.resizeHandler();
+        Helpers.reloadCSS();
     },
     // Inizializzazione delle gesture
     // Parametri:
@@ -139,7 +159,7 @@ let Gestures = {
         scrolledElement = document.getElementById(elem);
         header = document.getElementById("Header");
         Gestures.resizeHandler();
-        window.onresize = Gestures.resizeHandler;
+        window.onresize = Gestures.resizeEvent;
     },
     // Rimozione delle gesture
     destroy: function() {

@@ -7,3 +7,7 @@
 ("Farmacia Casdadomunale 4asdj sf", 45.30697, 9.49563, true)
 ("Carrefour Market STAZIONE", 45.30917, 9.49792, false)
 ("Cazzulani", 45.31068, 9.49921, false)
+
+["La spesa di Gertrude"]
+("Supermercato", 45, 9, false)
+("Farmacia", 246, 5, false)
