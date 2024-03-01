@@ -12,16 +12,20 @@
 
 let Header = {
     init: function(content) {
+        // Caricamento del template
         Helpers.loadTemplate("header", "Header", content);
     }
 };
 
 Helpers.onLoad(function() {
     console.log("header: init!");
+    // Leggo il file del template
     Helpers.readFile("/Templates/Header.html", function(res) {
         if(res != undefined) {
             Header.init(res);
             IconLoader.load();
+            // Carico il relocator per i link
+            // Per più info leggere Relocator.js
             Relocator.init();
         }
     });

@@ -3,12 +3,14 @@
 // Helpers.js
 // Creato 13/02/2024
 //
-// Serie di utility generiche da usare nel codice JS
+// Serie di funzioni generiche da usare nel codice JS
 
 let Helpers = {
     // Aggiunge una funzione alla lista di eventi "onload"
     // Utile se si hanno piu' script in una pagina
     // che devono fare qualcosa appena il sito si carica
+    // Parametri:
+    // fun: La funzione chiamata alla fine del caricamento della pagina
     onLoad: function(fun) {
         // W3C standard
         if (window.addEventListener) {
@@ -19,9 +21,13 @@ let Helpers = {
             window.attachEvent('onload', fun);
         }
     },
+    // Lettura di un file. Se presente, utilizza il percorso relativo indicato.
+    // Parametri di chiamata:
+    // path: Stringa con il percorso del file da leggere
+    // cbk: funzione di callback, eseguita quando i contenuti del file vengono caricati
+    // La funzione di callback deve accettare un solo parametro, che verrà
+    // "riempito" con una stringa contentente il testo del file.
     readFile: function(path, cbk) {
-        var result;
-
         var realPath = Helpers.getScriptPath() + path;
 
         var client = new XMLHttpRequest();
@@ -34,6 +40,7 @@ let Helpers = {
         }
         client.send();
     },
+    // Controlla se la pagina è in esecuzione su un PC o su un telefono.
     isMobile: function() {
         if(window.matchMedia("(max-width: 800px)").matches) {
             return true;
@@ -42,6 +49,7 @@ let Helpers = {
         return false;
     },
     // Da https://gist.github.com/Razoxane/5952ecdab0c5ce976e230750306c5d78
+    // Ricarica il file css locale "Main.css".
     reloadCSS: function() {
         const links = document.getElementsByTagName('link');
             
@@ -55,6 +63,8 @@ let Helpers = {
             link.href = url.href;
         });
     },
+    // Ritorna il percorso relativo se indicato nella pagina.
+    // Per maggiori info controllare il file Relocator.js
     getScriptPath: function() {
         var attr = document.getElementById("rloc");
         console.log(attr);
@@ -67,6 +77,11 @@ let Helpers = {
 
         return ret;
     },
+    // Caricamento di un template nel DOM.
+    // Parametri:
+    // replace: Tag dell'elemento da rimpiazzare con i contenuti del template
+    // id: ID del nuovo contenitore div
+    // content: Contenuti del template. Quasi sempre caricati da Helpers.readFile()
     loadTemplate: function(replace, id, content) {
         for(var i of document.getElementsByTagName(replace)) {
             var newView = document.createElement("div");
@@ -82,6 +97,11 @@ let Helpers = {
             i.replaceWith(newView);
         }
     },
+    // Sostiuire un template già caricato con un altro.
+    // Parametri:
+    // id: ID del contenitore div da sostituire
+    // newid: Nuovo ID del contenitore div
+    // content: Contenuti del template. Quasi sempre caricati da Helpers.readFile()
     replaceTemplate: function(id, newid, content) {
         var i = document.getElementById(id);
 

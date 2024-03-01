@@ -9,17 +9,22 @@
 
 let Sidebar = {
     init: function(content) {
+        // Carico il template della Sidebar
         Helpers.loadTemplate("sidebar", "Sidebar", content);
     }
 };
 
+// Esecuzione al caricamento della pagina 
 Helpers.onLoad(function() {
-    console.log("sidebar: init!");
+    console.log("sidebar: innit bruv!");
+    // Lettura del file template
     Helpers.readFile("/Templates/Sidebar.html", function(res) {
         if(res != undefined) {
             // alert(res);
             Sidebar.init(res);
+            // Inizializzo le gesture per mobile
             Gestures.init();
+            // Carico le icone
             IconLoader.load();
         }
     });
