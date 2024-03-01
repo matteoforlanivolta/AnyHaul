@@ -51,6 +51,7 @@ let Helpers = {
     // Da https://gist.github.com/Razoxane/5952ecdab0c5ce976e230750306c5d78
     // Ricarica il file css locale "Main.css".
     reloadCSS: function() {
+        console.log("CSS reloading!!!!");
         const links = document.getElementsByTagName('link');
             
         // Filtro i tag link nella pagina per trovare tutti gli stylesheet

@@ -31,15 +31,30 @@ let TripSidebar = {
         var sidebarElem = document.getElementById("Sidebar");
 
         tripStruct.stops.forEach((stop) => {
+            var stopContainer = document.createElement("div");
+            stopContainer.className = "ContieniFermata";
+
+            sidebarElem.appendChild(stopContainer);
+
+            var checkIcon = document.createElement("span");
+            checkIcon.innerHTML = (stop.done) ? "check" : "distance";
+            checkIcon.classList.add("material-symbols-outlined");
+            checkIcon.classList.add("size-32");
+
+            stopContainer.appendChild(checkIcon);
+
+            var textContainer = document.createElement("div");
+            stopContainer.appendChild(textContainer);
+
             var stopTitle = document.createElement("h3");
             stopTitle.innerText = stop.name;
 
-            sidebarElem.appendChild(stopTitle);
+            textContainer.appendChild(stopTitle);
 
             var stopStatus = document.createElement("p");
             stopStatus.innerText = (stop.done) ? "Completata" : "Non Completata";
 
-            sidebarElem.appendChild(stopStatus);
+            textContainer.appendChild(stopStatus);
         });
     },
     // Inizializzazione della view
@@ -48,21 +63,13 @@ let TripSidebar = {
         // Lettura del file del template
         Helpers.readFile("/Templates/TripSidebar.html", function(res) {
             // Continuare solo se non ci sono errori
-            if(res != undefined) {
-                // alert(res);
-                
-                // Deinizializzo le gesture e carico il template
-                Gestures.destroy();
+            if(res != undefined) {                
+                // Carico il template
                 TripSidebar.init(res);
                 // Ricarico le icone
                 IconLoader.load();
                 // Carico i dati passati da JSP
                 TripSidebar.fillData(trip);
-                // Reinizializzo le gesture e carico il template
-                Gestures.init("Sidebar", ["Sidebar", "sidebar-title"]);
-                // Riaprire la sidebar su mobile se era precedentemente aperta
-                Gestures.setIsOpen(true);
-                //Gestures.fixSize();
             }
         });
     }

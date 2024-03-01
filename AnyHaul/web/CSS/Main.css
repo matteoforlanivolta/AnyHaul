@@ -174,10 +174,21 @@ body {
     overflow-y: scroll !important;
 }
 
+.ContieniFermata {
+    display: flex;
+    flex-direction: row;
+}
+
 .Sidebar-Icon {
     color: var(--theme-full);
     width: 10px;
     height: 10px;
+}
+
+span.size-32 {
+    color: var(--theme-full);
+    font-size: 32px;
+    font-variation-settings: 'OPSZ' 32;
 }
 
 /*RICHIESTE*/
@@ -346,7 +357,7 @@ body {
     #Sidebar {
         position: fixed;
         width: var(--sidebar-width-mob);
-        height: fit-content;
+        height: calc(90% - var(--header-height));
         top: calc(100% - var(--sidebar-height-mob));
         left: calc(100vw/2 - var(--sidebar-width-mob) / 2 - var(--sidebar-padding));
         margin-left: 0;
@@ -368,6 +379,11 @@ body {
         width: 100%;
         height: 100%;
     }
+}
+
+span.size-48 {
+    font-size: 48px;
+    font-variation-settings: 'OPSZ' 48;
 }
 
 /*Animazioni*/

@@ -105,17 +105,6 @@ let Gestures = {
         endY = Gestures.getTouch(event).screenY;
         Gestures.handle(event);
     },
-    fixSize: function() {
-        console.log("current: " + scrolledElement.offsetHeight);
-        console.log("prev: " + prevHeight);
-        console.log("top: " + scrolledElement.style.top);
-
-        if(scrolledElement.style.offsetHeight > prevHeight) {
-            scrolledElement.style.top = scrolledElement.offsetHeight - prevHeight;
-        } else {
-            scrolledElement.style.top = prevHeight - scrolledElement.offsetHeight;
-        }
-    },
     // Callback per gli eventi di ridimensionamento della pagina/finestra
     resizeHandler: function() {
         // Se siamo in dimensione mobile, abilitare le gesture
@@ -126,6 +115,8 @@ let Gestures = {
         } else {
             // Se siamo in dimensione desktop, disabilitare le gesture
             console.log("isDesktop");
+            isOpen = false;
+            scrolledElement.removeAttribute("style");
             scrolledElement.removeEventListener('touchstart', Gestures.touchStarted, false);
             scrolledElement.removeEventListener('touchend', Gestures.touchEnded, false);
         }
@@ -135,8 +126,8 @@ let Gestures = {
         //Gestures.closeSidebar();
     },
     resizeEvent: function() {
-        Gestures.resizeHandler();
         Helpers.reloadCSS();
+        Gestures.resizeHandler();
     },
     // Inizializzazione delle gesture
     // Parametri:
