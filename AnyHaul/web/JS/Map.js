@@ -6,11 +6,20 @@
 // Caricamento ed interazione con la mappa
 // usando leaflet-js
 
+var map;
+
 let LeaftletMap = {
+    getMap: function() {
+        return map;
+    },
     // Inizializzazione della mappa
     init: function() {
+        L.Marker.prototype.options.icon = L.icon({
+            iconUrl: "Assets/PinDone.png",
+
+        });
         // Caricamento standard della mappa
-        var map = L.map('map', {
+        map = L.map('map', {
             zoomControl: false
         }).setView([45.301075, 9.4165986], 13);
 

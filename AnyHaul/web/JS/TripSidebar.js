@@ -30,6 +30,8 @@ let TripSidebar = {
 
         var sidebarElem = document.getElementById("Sidebar");
 
+        var mapPoly = [];
+
         tripStruct.stops.forEach((stop) => {
             var stopContainer = document.createElement("div");
             stopContainer.className = "ContieniFermata";
@@ -55,7 +57,17 @@ let TripSidebar = {
             stopStatus.innerText = (stop.done) ? "Completata" : "Non Completata";
 
             textContainer.appendChild(stopStatus);
+
+            mapPoly.push(L.latLng(stop.lat, stop.lon));
         });
+
+        var getMap = LeaftletMap.getMap();
+        L.Routing.control({
+            waypoints: mapPoly,
+            lineOptions: {
+                styles: [{color: "#4b9cfe"}]
+            }
+        }).addTo(getMap);
     },
     // Inizializzazione della view
     load: function(trip) {
