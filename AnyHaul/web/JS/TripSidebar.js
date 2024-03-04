@@ -67,6 +67,7 @@ let TripSidebar = {
             // Continuare solo se non ci sono errori
             if(res != undefined) {                
                 sidebarElem.innerHTML += res;
+                IconLoader.load();
             }
         });
 

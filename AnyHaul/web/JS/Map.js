@@ -27,7 +27,7 @@ let LeafletMap = {
         }
     },
     setUserPos: function(trip, pos) {
-        if(posIndex < currentTrip.stops.length-1) {
+        if(posIndex < trip.stops.length-1) {
             LeafletMap.removeUserPos();
             userPos = L.marker(
                 [trip.stops[pos].lat, trip.stops[pos].lon],
@@ -37,6 +37,8 @@ let LeafletMap = {
         } else {
             // Gestire termine corsa
         }
+
+        map.panTo(new L.LatLng(trip.stops[pos].lat, trip.stops[pos].lon));
     },
     proceedUserPos: function() {
         if(posIndex < currentTrip.stops.length-1) {
@@ -49,6 +51,8 @@ let LeafletMap = {
         } else {
             // Gestire termine corsa
         }  
+
+        map.panTo(new L.LatLng(currentTrip.stops[posIndex].lat, currentTrip.stops[posIndex].lon));
     },
     getPosIndex: function() {
         return posIndex;

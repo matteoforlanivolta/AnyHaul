@@ -23,6 +23,7 @@ Helpers.onLoad(function() {
     Helpers.readFile("/Templates/Header.html", function(res) {
         if(res != undefined) {
             Header.init(res);
+            IconLoader.init();
             IconLoader.load();
             // Carico il relocator per i link
             // Per più info leggere Relocator.js

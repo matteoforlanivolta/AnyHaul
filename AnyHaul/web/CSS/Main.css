@@ -13,7 +13,7 @@
     --header-height: 8vh;
     --header-pad: 1vw;
     
-    --sidebar-width: 20%;
+    --sidebar-width: 30%;
     --sidebar-height-mob: 16vh;
 
     --sidebar-width-mob: 90vw;
@@ -183,6 +183,86 @@ body {
     color: var(--theme-full);
     width: 10px;
     height: 10px;
+}
+
+.SidebarButton {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--theme-full);
+
+    gap: 10px;
+
+    width: 33%;
+
+    padding-top: 5px;
+    padding-bottom: 5px;
+
+    font-size: medium;
+
+    border-radius: 20px;
+    background-color: var(--theme-mid);
+
+    transition: background-color 0.25s ease-in-out;
+
+    webkit-user-select: none; /* Safari */
+    -ms-user-select: none; /* IE 10 and IE 11 */
+    user-select: none; /* Standard syntax */
+}
+
+.SidebarButton:hover {
+    color: var(--theme-light);
+    background-color: var(--theme-full);
+}
+
+.SidebarButton:active {
+    background-color: var(--theme-light);
+}
+
+.SidebarButtonEnd {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--theme-light);
+
+    gap: 10px;
+
+    width: 33%;
+
+    padding-top: 5px;
+    padding-bottom: 5px;
+
+    font-size: medium;
+
+    border-radius: 20px;
+    background-color: var(--theme-full);
+
+    transition: background-color 0.25s ease-in-out;
+
+    webkit-user-select: none; /* Safari */
+    -ms-user-select: none; /* IE 10 and IE 11 */
+    user-select: none; /* Standard syntax */
+}
+
+.SidebarButtonEnd:hover {
+    color: var(--theme-full);
+    background-color: var(--theme-light);
+}
+
+.SidebarButtonEnd:active {
+    background-color: var(--theme-mid);
+}
+
+#SidebarButtonContainer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
 }
 
 span.size-32 {
