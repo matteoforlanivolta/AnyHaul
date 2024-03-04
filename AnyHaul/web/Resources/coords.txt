@@ -4,6 +4,7 @@
 
 ["Richiesta 2"]
 ("Libreria Libraccio Lodi", 45.31205173272214, 9.504636236193397, false)
+("Carrefour Market", 45.30305036603485, 9.507955290168965, false)
 ("Proprieta' privata", 45.30128504234881, 9.515454499191799, false)
 
 ["Richiesta 3"]

@@ -7,16 +7,61 @@
 // usando leaflet-js
 
 var map;
+var userPos;
+var posIndex = 0;
+var currentTrip;
 
-let LeaftletMap = {
+const userIcon = L.icon({
+    iconUrl: 'Assets/MapPos.png',
+    iconSize:     [38, 38], // size of the icon
+    iconAnchor:   [38/2, 38/2], // point of the icon which will correspond to marker's location
+});
+
+let LeafletMap = {
     getMap: function() {
         return map;
+    },
+    removeUserPos: function() {
+        if(userPos != undefined) {
+            map.removeLayer(userPos);
+        }
+    },
+    setUserPos: function(trip, pos) {
+        if(posIndex < currentTrip.stops.length-1) {
+            LeafletMap.removeUserPos();
+            userPos = L.marker(
+                [trip.stops[pos].lat, trip.stops[pos].lon],
+                { icon: userIcon }
+            ).addTo(map);
+            posIndex = pos;
+        } else {
+            // Gestire termine corsa
+        }
+    },
+    proceedUserPos: function() {
+        if(posIndex < currentTrip.stops.length-1) {
+            posIndex++;
+            LeafletMap.removeUserPos();
+            userPos = L.marker(
+                [currentTrip.stops[posIndex].lat, currentTrip.stops[posIndex].lon],
+                { icon: userIcon }
+            ).addTo(map);
+        } else {
+            // Gestire termine corsa
+        }  
+    },
+    getPosIndex: function() {
+        return posIndex;
+    },
+    setCurrentTrip: function(trip) {
+        currentTrip = trip;
     },
     // Inizializzazione della mappa
     init: function() {
         L.Marker.prototype.options.icon = L.icon({
             iconUrl: "Assets/PinDone.png",
-
+            iconSize: [24, 43.5],
+            iconAnchor: [24/2, 43.5/2]
         });
         // Caricamento standard della mappa
         map = L.map('map', {
@@ -41,5 +86,5 @@ let LeaftletMap = {
 // Caricare la mappa quando la pagina è pronta
 Helpers.onLoad(function() {
     console.log("map: init!");
-    LeaftletMap.init();
+    LeafletMap.init();
 });

@@ -32,6 +32,8 @@ let TripSidebar = {
 
         var mapPoly = [];
 
+        LeafletMap.setCurrentTrip(tripStruct);
+
         tripStruct.stops.forEach((stop) => {
             var stopContainer = document.createElement("div");
             stopContainer.className = "ContieniFermata";
@@ -61,13 +63,22 @@ let TripSidebar = {
             mapPoly.push(L.latLng(stop.lat, stop.lon));
         });
 
-        var getMap = LeaftletMap.getMap();
+        Helpers.readFile("/Templates/SidebarButtons.html", function(res) {
+            // Continuare solo se non ci sono errori
+            if(res != undefined) {                
+                sidebarElem.innerHTML += res;
+            }
+        });
+
+        var getMap = LeafletMap.getMap();
         L.Routing.control({
             waypoints: mapPoly,
             lineOptions: {
                 styles: [{color: "#4b9cfe"}]
             }
         }).addTo(getMap);
+
+        LeafletMap.setUserPos(tripStruct, 0);
     },
     // Inizializzazione della view
     load: function(trip) {
