@@ -221,6 +221,42 @@ body {
     background-color: var(--theme-light);
 }
 
+.SidebarButtonWide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--theme-full);
+
+    gap: 10px;
+
+    width: 100%;
+
+    padding-top: 5px;
+    padding-bottom: 5px;
+
+    font-size: medium;
+
+    border-radius: 20px;
+    background-color: var(--theme-mid);
+
+    transition: background-color 0.25s ease-in-out;
+
+    webkit-user-select: none; /* Safari */
+    -ms-user-select: none; /* IE 10 and IE 11 */
+    user-select: none; /* Standard syntax */
+}
+
+.SidebarButtonWide:hover {
+    color: var(--theme-light);
+    background-color: var(--theme-full);
+}
+
+.SidebarButtonWide:active {
+    background-color: var(--theme-light);
+}
+
 .SidebarButtonEnd {
     display: flex;
     flex-direction: column;
@@ -307,11 +343,10 @@ span.size-32 {
 
 #RichiesteContainer {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
 
-    padding: 20px;
-
-    gap: 20px;
+    gap: 10px;
+    padding: 10px;
 
     border-radius: 20px;
     background-color: var(--theme-mid);
@@ -321,6 +356,14 @@ span.size-32 {
     user-select: none; /* Standard syntax */
 }
 
+.RichiesteProp {
+    display: flex;
+    flex-direction: row;
+
+    gap: 20px;
+
+    height: fit-content;
+}
 
 /*MAPPA*/
 #map {

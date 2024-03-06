@@ -26,60 +26,36 @@ let TripSidebar = {
         console.log(tripStruct);
         var tripname = document.getElementById("tripname");
         tripname.innerText = trip["name"];
-        var tripsfill = document.getElementById("tripsfill");
 
         var sidebarElem = document.getElementById("Sidebar");
 
-        var mapPoly = [];
-
         LeafletMap.setCurrentTrip(tripStruct);
 
-        tripStruct.stops.forEach((stop) => {
-            var stopContainer = document.createElement("div");
-            stopContainer.className = "ContieniFermata";
+        LeafletMap.fillSidebar();
 
-            sidebarElem.appendChild(stopContainer);
+        //Helpers.readFile("/Templates/SidebarButtons.html", function(res) {
+        //    // Continuare solo se non ci sono errori
+        //    if(res != undefined) {                
+        //        sidebarElem.innerHTML += res;
+        //        IconLoader.load();
+        //    }
+        //});
+        
+        LeafletMap.setRouteAllNeutral(tripStruct);
 
-            var checkIcon = document.createElement("span");
-            checkIcon.innerHTML = (stop.done) ? "check" : "distance";
-            checkIcon.classList.add("material-symbols-outlined");
-            checkIcon.classList.add("size-32");
-
-            stopContainer.appendChild(checkIcon);
-
-            var textContainer = document.createElement("div");
-            stopContainer.appendChild(textContainer);
-
-            var stopTitle = document.createElement("h3");
-            stopTitle.innerText = stop.name;
-
-            textContainer.appendChild(stopTitle);
-
-            var stopStatus = document.createElement("p");
-            stopStatus.innerText = (stop.done) ? "Completata" : "Non Completata";
-
-            textContainer.appendChild(stopStatus);
-
-            mapPoly.push(L.latLng(stop.lat, stop.lon));
-        });
-
-        Helpers.readFile("/Templates/SidebarButtons.html", function(res) {
+        Helpers.readFile("/Templates/SidebarPreviewButtons.html", function(res) {
             // Continuare solo se non ci sono errori
             if(res != undefined) {                
                 sidebarElem.innerHTML += res;
+                var startButton = document.getElementById("StartButton");
+                startButton.onclick = function() {
+                    OngoingTripSidebar.load(tripStruct);
+                };
                 IconLoader.load();
             }
         });
 
-        var getMap = LeafletMap.getMap();
-        L.Routing.control({
-            waypoints: mapPoly,
-            lineOptions: {
-                styles: [{color: "#4b9cfe"}]
-            }
-        }).addTo(getMap);
-
-        LeafletMap.setUserPos(tripStruct, 0);
+        //LeafletMap.setUserPos(tripStruct, 0);
     },
     // Inizializzazione della view
     load: function(trip) {
