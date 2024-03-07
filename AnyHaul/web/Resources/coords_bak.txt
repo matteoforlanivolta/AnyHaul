@@ -1,0 +1,24 @@
+["Richiesta 1"]
+("Penny", 45.304625878327656, 9.497599875291703, false)
+("Proprieta' privata", 45.3069249884795, 9.494217291823366, false)
+
+["Richiesta 2"]
+("Libreria Libraccio Lodi", 45.31205173272214, 9.504636236193397, false)
+("Carrefour Market", 45.30305036603485, 9.507955290168965, false)
+("Proprieta' privata", 45.30128504234881, 9.515454499191799, false)
+
+["Richiesta 3"]
+("Carrefour Market", 45.30305036603485, 9.507955290168965, false)
+("Proprieta' privata", 45.301604291544315, 9.50317661831727, false)
+
+["Richiesta 4"]
+("Farmacia Sabbia", 45.30109913570389, 9.492466677163062, false)
+("Proprieta' privata", 45.312962138642604, 9.49211354521922, false)
+
+["Richiesta 5"]
+("Pasticceria DOLCEMETA LODI", 45.30499141646636, 9.490511454567807, true)
+("Proprieta' privata", 45.310626093619945, 9.509893341226801, true)
+
+["Richiesta 6"]
+("La Casa Del Gelato", 45.30584834603387, 9.499475684793323, false)
+("Hotel Concorde", 45.309704132964264, 9.498134580327982, false)
