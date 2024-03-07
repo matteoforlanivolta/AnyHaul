@@ -27,6 +27,8 @@ let OngoingTripSidebar = {
         console.log(trip);
 
         LeafletMap.fillSidebar();
+
+        //Gestures.init();
     },
     load: function(trip) {
         var sidebarElem = document.getElementById("Sidebar");
@@ -35,6 +37,7 @@ let OngoingTripSidebar = {
             // Continuare solo se non ci sono errori
             if(res != undefined) {                
                 Helpers.replaceTemplate("Sidebar", "Sidebar", res);
+                Gestures.init(); // Le gestures vanno ricaricate perche' sostituiamo la Sidebar
                 IconLoader.load();
                 OngoingTripSidebar.init(trip);
             }

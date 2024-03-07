@@ -603,6 +603,7 @@ span.size-32 {
     }
 
     .EndForeground {
+        height: 60vh;
         width: 90vw;
     }
 
