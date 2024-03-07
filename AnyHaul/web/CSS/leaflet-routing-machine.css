@@ -279,3 +279,15 @@
         margin-right: 15px !important;
     }
 }
+
+path.leaflet-interactive.animate {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: dash 100s linear;
+}
+
+@keyframes dash {
+    to {
+        stroke-dashoffset: 0;
+    }
+}

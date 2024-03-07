@@ -108,7 +108,7 @@ body {
     background-color: var(--theme-light);
     border-bottom-left-radius: 30px;
     border-bottom-right-radius: 30px;
-    z-index: 2 !important;
+    z-index: 5 !important;
     box-shadow: 0 6px 20px 0 var(--shadow-color);
 
     animation: 0.4s ease-out HeaderIN;
@@ -277,7 +277,7 @@ body {
     border-radius: 20px;
     background-color: var(--theme-full);
 
-    transition: background-color 0.25s ease-in-out;
+    transition: background-color 0.1s ease-in-out;
 
     webkit-user-select: none; /* Safari */
     -ms-user-select: none; /* IE 10 and IE 11 */
@@ -285,12 +285,13 @@ body {
 }
 
 .SidebarButtonEnd:hover {
-    color: var(--theme-full);
-    background-color: var(--theme-light);
+    color: white;
+    background-color: rgb(224, 87, 87);
 }
 
 .SidebarButtonEnd:active {
-    background-color: var(--theme-mid);
+    color: white;
+    background-color: rgb(128, 19, 19);
 }
 
 #SidebarButtonContainer {
@@ -303,8 +304,32 @@ body {
 
 span.size-32 {
     color: var(--theme-full);
-    font-size: 32px;
-    font-variation-settings: 'OPSZ' 32;
+    font-size: 40px;
+    font-variation-settings: 'OPSZ' 40;
+}
+
+.SidebarFermata {
+    transition: all 1s ease-in-out;
+}
+
+.SidebarFermata.anim {
+    animation: FermataAnim 0.4s ease-in-out;
+}
+
+@keyframes FermataAnim {
+    0% {
+        scale: 1;
+        rotate: 45deg;
+    }
+    50% {
+        scale: 2;
+        color: rgb(104, 189, 104);
+        rotate: -10deg;
+    }
+    100% {
+        scale: 1;
+        rotate: 0deg;
+    }
 }
 
 /*RICHIESTE*/
@@ -475,6 +500,87 @@ span.size-32 {
 }
 
 
+.EndBackground {
+    position: fixed;
+    left: 0;
+    top: 0;
+    background-color: #00000065;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: EndBGIN 0.5s ease-in-out;
+}
+
+.EndForeground {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 50vw;
+    height: 75vh;
+    background-color: var(--theme-light);
+    z-index: 4;
+    border-radius: 20px;
+    gap: 20px;
+    box-shadow: 0 6px 20px 0 var(--shadow-color);
+    animation: EndIN 0.25s ease-in-out;
+}
+
+.EndIcon {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.EndIconColor {
+    color: var(--theme-full);
+}
+
+.EndEmoji {
+    font-size: 100px;
+    animation: EndEmojiIN 0.5s ease-in-out;
+}
+
+.EndTitle {
+    font-size: 5vw;
+}
+
+.EndIcon {
+    font-size: 2vw;
+}
+
+.EndButton {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--theme-mid);
+    border-radius: 20px;
+    width: 30vh;
+    height: 8vh;
+    font-size: 3vh;
+    color: var(--theme-full);
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+.EndButton:hover {
+    background-color: var(--theme-full);
+    color: var(--theme-light);
+}
+
+.EndButton:active {
+    background-color: var(--brand-2);
+    color: var(--theme-mid);
+}
+
 /* Versione "responsiva" (mobile) del CSS */
 @media only screen and (max-width: 800px) {
     #Sidebar {
@@ -496,6 +602,18 @@ span.size-32 {
         animation: 0.6s ease-out SidebarINMobile;
     }
 
+    .EndForeground {
+        width: 90vw;
+    }
+
+    .EndTitle {
+        font-size: 5vh;
+    }
+    
+    .EndIcon {
+        font-size: 2vh;
+    }
+
     #map {
         left: 0;
         top: 0;
@@ -510,6 +628,35 @@ span.size-48 {
 }
 
 /*Animazioni*/
+@keyframes EndEmojiIN {
+    0% {
+        scale: 4;
+        rotate: 25deg;
+    }
+    100% {
+        scale: 1;
+        rotate: 0deg;
+    }
+}
+
+@keyframes EndBGIN {
+    0% {
+        opacity: 0%;
+    }
+    100% {
+        opacity: 100%;
+    }
+}
+
+@keyframes EndIN {
+    0% {
+        scale: 0;
+    }
+    100% {
+        scale: 1;
+    }
+}
+
 @keyframes SidebarIN {
     0% {
       transform: translateX(-100%);

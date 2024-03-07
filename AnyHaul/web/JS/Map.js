@@ -11,6 +11,7 @@ var userPos;
 var posIndex = 0;
 var currentTrip;
 var route;
+var tripDistance = 0;
 
 // Velocita' del veicolo per calcolo delle durate
 // 60 km/h
@@ -42,6 +43,26 @@ const pinNeutral = L.icon({
 });
 
 let LeafletMap = {
+    routeFound: function(e, triplen) {
+        console.log(e);
+        var summary = e.routes[e.routes.length-1].summary;
+        console.log(summary.totalTime);
+        tripDistance = summary.totalDistance/1000;
+        var triplen = document.getElementById("triplen");
+        triplen.innerText = LeafletMap.getTripLength(summary.totalTime);
+    },
+    endTrip: function(aborted) {
+        currentTrip.stops[posIndex].done = true;
+        LeafletMap.removeRoute();
+        LeafletMap.setRoute(currentTrip);
+        LeafletMap.removeUserPos();
+        userPos = L.marker(
+            [currentTrip.stops[posIndex].lat, currentTrip.stops[posIndex].lon],
+            { icon: userIcon }
+        ).addTo(map);
+
+        TripEnd.load(currentTrip, currentTrip.stops.length, tripDistance, aborted);
+    },
     // Ritorna l'istanza della mappa
     getMap: function() {
         return map;
@@ -81,6 +102,7 @@ let LeafletMap = {
             posIndex = pos;
         } else {
             // Gestire termine corsa
+            LeafletMap.endTrip(false);
         }
 
         map.panTo(new L.LatLng(trip.stops[pos].lat, trip.stops[pos].lon));
@@ -107,6 +129,12 @@ let LeafletMap = {
             checkIcon.innerHTML = (stop.done) ? "check" : "distance";
             checkIcon.classList.add("material-symbols-outlined");
             checkIcon.classList.add("size-32");
+            checkIcon.classList.add("SidebarFermata");
+
+            if(stop.done) {
+                checkIcon.classList.remove("anim");
+                checkIcon.classList.add("anim");
+            } 
 
             stopContainer.appendChild(checkIcon);
 
@@ -138,6 +166,7 @@ let LeafletMap = {
             ).addTo(map);
         } else {
             // Gestire termine corsa
+            LeafletMap.endTrip(false);
         }  
 
         map.panTo(new L.LatLng(currentTrip.stops[posIndex].lat, currentTrip.stops[posIndex].lon));
@@ -152,6 +181,7 @@ let LeafletMap = {
         currentTrip = trip;
     },
     setRouteAllNeutral: function(trip) {
+        console.log("routing");
         var mapPoly = [];
         trip.stops.forEach((stop) => {
             mapPoly.push(L.latLng(stop.lat, stop.lon));
@@ -167,15 +197,12 @@ let LeafletMap = {
 
         if(document.getElementById("triplen") != undefined) {
             route.on('routesfound', function(e) {
-                console.log(e);
-                var summary = e.routes[e.routes.length-1].summary;
-                console.log(summary.totalTime);
-                var triplen = document.getElementById("triplen");
-                triplen.innerText = LeafletMap.getTripLength(summary.totalTime);
+                LeafletMap.routeFound(e, document.getElementById("triplen"));
             });
         }
     },
     setRoute: function(trip) {
+        console.log("routing +");
         var mapPoly = [];
         trip.stops.forEach((stop) => {
             mapPoly.push(L.latLng(stop.lat, stop.lon));
@@ -206,11 +233,7 @@ let LeafletMap = {
 
         if(document.getElementById("triplen") != undefined) {
             route.on('routesfound', function(e) {
-                console.log(e);
-                var summary = e.routes[e.routes.length-1].summary;
-                console.log(summary.totalTime);
-                var triplen = document.getElementById("triplen");
-                triplen.innerText = LeafletMap.getTripLength(summary.totalTime);
+                LeafletMap.routeFound(e, document.getElementById("triplen"));
             });
         }
     },
