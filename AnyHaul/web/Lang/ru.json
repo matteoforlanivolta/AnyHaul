@@ -1,3 +1,25 @@
 {
-    "HelloMsg": "Salut in Română"
+    "HelloMsg": "hello în română",
+    "AvailStops": "Cerere disponibile",
+    "Hello": "Salut",
+    "UserName": "Francesco",
+    "Hauler": "Hauler",
+    "Since": "cu",
+    "History": "Istoria Calatorie",
+    "Stats": "Progresele",
+    "Minutes": "minute",
+    "Seconds": "secunde",
+    "NotDone": "Nu Finalizată",
+    "Done": "Finalizată",
+    "Start": "Începeți",
+    "End": "Termină",
+    "Next": "Continuă",
+    "Pay": "Plata",
+    "Aborted": "Cursa anulată",
+    "Return": "Opririle",
+    "NoData": "Avanpremiera",
+    "TripEnd": "Curent",
+    "Stops": "Fermate",
+    "Preview": "Anteprima",
+    "Ongoing": "In Corso"
 }
