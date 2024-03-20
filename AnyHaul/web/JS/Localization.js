@@ -68,6 +68,7 @@ let Localization = {
         currentLocale = JSON.parse(res);
         localeReady = true;
         console.log(currentLocale);
+        Helpers.replaceLocaleStrings();
     },
     waitForLocale: function(cbk) {
         if(!localeReady) {
@@ -90,6 +91,5 @@ let Localization = {
     },
     changeLang: function(lang) {
         Localization.load(lang);
-        Helpers.replaceLocaleStrings();
     }
 };

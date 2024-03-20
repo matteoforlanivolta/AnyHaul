@@ -12,12 +12,12 @@ let TripEnd = {
     init: function(trip, currentStop, dist, aborted) {
         var endStops = document.getElementById("EndStops");
         var endDist = document.getElementById("EndDist");
+        var endTitle = document.getElementById("EndTitle");
 
         if(aborted) {
             var endEmoji = document.getElementById("EndEmoji");
             endEmoji.innerHTML = "&#x1F6A7";
 
-            var endTitle = document.getElementById("EndTitle");
             Localization.waitForLocale((ls, lv) => {
                 endTitle.innerText = Localization.getString(StringKeys.Aborted);
                 endStops.innerText = Localization.getString(StringKeys.NoData);
@@ -25,6 +25,7 @@ let TripEnd = {
             });
         } else {
             Localization.waitForLocale((ls, lv) => {
+                endTitle.innerText = Localization.getString(StringKeys.TripEnd);
                 endStops.innerText = currentStop + " " + Localization.getString(StringKeys.Stops);
             });
             endDist.innerText = dist + " km";
