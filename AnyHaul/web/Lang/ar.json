@@ -1,5 +1,5 @@
 {
-    "HelloMsg": "الطلبات المتاحة",
+    "HelloMsg": "رسالة ترحيب",
     "AvailStops": "الطلبات متاحة،",
     "Hello": "مرحباً",
     "UserName": "فرانشيسكو",
@@ -18,8 +18,8 @@
     "Aborted": "تم إلغاء الرحلة",
     "Return": "الذهاب الي الخلف",
     "NoData": "لا يوجد بيانات",
-    "TripEnd": "انتهى  الرحلة",
+    "TripEnd": "انتهى الرحلة",
     "Stops": "توقف",
-    "Preview": "Anteprima",
-    "Ongoing": "In Corso"
+    "Preview": "معاينة",
+    "Ongoing": "جاري التقدم"
 }
