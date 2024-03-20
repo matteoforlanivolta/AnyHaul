@@ -1,3 +1,25 @@
 {
-    "HelloMsg": "Hello in Arabic"
+    "HelloMsg": "الطلبات المتاحة",
+    "AvailStops": "الطلبات متاحة،",
+    "Hello": "مرحباً",
+    "UserName": "فرانشيسكو",
+    "Hauler": "Hauler",
+    "Since": "منذ",
+    "History": "التسلسل الزمني للسفر",
+    "Stats": "تقدم",
+    "Minutes": "دقائق",
+    "Seconds": "ثواني",
+    "NotDone": "غير مكتمل",
+    "Done": "مكتمل",
+    "Start": "يبدأ",
+    "End": "النهاية",
+    "Next": "التالي",
+    "Pay": "ادفع",
+    "Aborted": "تم إلغاء الرحلة",
+    "Return": "الذهاب الي الخلف",
+    "NoData": "لا يوجد بيانات",
+    "TripEnd": "انتهى  الرحلة",
+    "Stops": "توقف",
+    "Preview": "Anteprima",
+    "Ongoing": "In Corso"
 }
