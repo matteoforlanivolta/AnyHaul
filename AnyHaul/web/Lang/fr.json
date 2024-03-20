@@ -1,3 +1,25 @@
 {
     "HelloMsg": "Salut in Française"
+    "AvailStops": "Demandes disponibles",
+    "Hello": "Salutq",
+    "UserName": "Francesco",
+    "Hauler": "Hauler",
+    "Since": "depuis",
+    "History": "Histoire de voyage",
+    "Stats": "Progrès",
+    "Minutes": "Minutes",
+    "Seconds": "Secondes",
+    "NotDone": "Inachevée",
+    "Done": "Complétée",
+    "Start": "Commence",
+    "End": "Termine",
+    "Next": "Prochaine",
+    "Pay": "Paie",
+    "Aborted": "Course annulée",
+    "Return": "Fin",
+    "NoData": "Aucune donnée",
+    "TripEnd": "Course Terminée",
+    "Stops": "Arrêts",
+    "Preview": "Prévisualisation",
+    "Ongoing": "En cours"
 }
