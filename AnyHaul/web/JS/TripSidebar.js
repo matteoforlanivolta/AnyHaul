@@ -52,6 +52,7 @@ let TripSidebar = {
                     OngoingTripSidebar.load(tripStruct);
                 };
                 IconLoader.load();
+                Helpers.replaceLocaleStrings();
             }
         });
 

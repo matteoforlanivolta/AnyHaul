@@ -117,5 +117,17 @@ let Helpers = {
         newView.innerHTML = content;
 
         i.replaceWith(newView);
+    },
+    replaceLocaleStrings: function() {
+        console.log("reload lang");
+        for(var e of document.getElementsByTagName("*")) {
+            if(e.hasAttribute("locs")) {
+                var locs = e.getAttribute("locs");
+                var te = e;
+                Localization.waitForLocale((ls, lv) => {
+                    te.innerText = Localization.getString(locs);
+                });
+            }
+        }
     }
 }

@@ -20,5 +20,7 @@
     "Return": "Return",
     "NoData": "No data",
     "TripEnd": "Trip Completed",
-    "Stops": "Stops"
+    "Stops": "Stops",
+    "Preview": "Preview",
+    "Ongoing": "Hauling"
 }

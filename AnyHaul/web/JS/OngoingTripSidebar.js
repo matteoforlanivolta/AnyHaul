@@ -22,11 +22,13 @@ let OngoingTripSidebar = {
             if(res != undefined) {                
                 sidebarElem.innerHTML += res;
                 IconLoader.load();
+                Helpers.replaceLocaleStrings();
             }
         });
         console.log(trip);
 
         LeafletMap.fillSidebar();
+
 
         //Gestures.init();
     },

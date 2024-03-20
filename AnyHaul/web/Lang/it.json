@@ -20,5 +20,7 @@
     "Return": "Fine",
     "NoData": "Nessun dato",
     "TripEnd": "Corsa Terminata",
-    "Stops": "Fermate"
+    "Stops": "Fermate",
+    "Preview": "Anteprima",
+    "Ongoing": "In Corso"
 }

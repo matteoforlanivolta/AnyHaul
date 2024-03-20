@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test delle localizzazioni</title>
+    <link rel="stylesheet" href="../CSS/Main.css">
+    <script type="text/javascript" src="../JS/Helpers.js"></script>
+    <script type="text/javascript" src="../JS/Relocator.js"></script>
+    <script type="text/javascript" src="../JS/Localization.js"></script>
+</head>
+<script>
+    function carica() {
+        var loc = document.getElementById("loc");
+        Localization.load(loc.value);
+        Localization.waitForLocale(function(ls, lv) {
+            document.body.innerHTML += "<br>";
+            document.body.innerText += "Caricato locale: " + Localization.getLoadedLocaleString();
+            document.body.innerHTML += "<br>";
+            console.log(Localization.getString(StringKeys.Hello));
+        });
+    }
+</script>
+<body>
+    <div id="rloc">../</div>
+    <input id="loc" type="text">
+    <button onclick="carica()">Carica locale</button>
+</body>
+</html>

@@ -148,9 +148,12 @@ let LeafletMap = {
 
             var stopStatus = document.createElement("p");
             stopStatus.innerText = (stop.done) ? "Completata" : "Non Completata";
+            stopStatus.setAttribute("locs", (stop.done) ? "Done" : "NotDone")
 
             textContainer.appendChild(stopStatus);
         });
+
+        Helpers.replaceLocaleStrings();
     },
     // Sposta la posizione utente avanti di una fermata
     proceedUserPos: function() {
@@ -246,13 +249,13 @@ let LeafletMap = {
 
         var risultato = "";
         if(h > 0) {
-            risultato += h + " ore, ";
+            risultato += h + "h ";
         }
         if(m > 0) {
-            risultato += m + " minuti, ";
+            risultato += m + "m ";
         }
         if(s > 0) {
-            risultato += s + " secondi ";
+            risultato += s + "s ";
         }
 
         return risultato;

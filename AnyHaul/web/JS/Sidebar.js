@@ -9,8 +9,10 @@
 
 let Sidebar = {
     init: function(content) {
+        Localization.load("en");
         // Carico il template della Sidebar
         Helpers.loadTemplate("sidebar", "Sidebar", content);
+        Helpers.replaceLocaleStrings();
     }
 };
 

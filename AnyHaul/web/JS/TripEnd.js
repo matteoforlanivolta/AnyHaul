@@ -18,14 +18,19 @@ let TripEnd = {
             endEmoji.innerHTML = "&#x1F6A7";
 
             var endTitle = document.getElementById("EndTitle");
-            endTitle.innerText = "Corsa annullata";
-
-            endStops.innerText = "Nessun dato";
-            endDist.innerText = "Nessun dato";
+            Localization.waitForLocale((ls, lv) => {
+                endTitle.innerText = Localization.getString(StringKeys.Aborted);
+                endStops.innerText = Localization.getString(StringKeys.NoData);
+                endDist.innerText = Localization.getString(StringKeys.NoData);
+            });
         } else {
-            endStops.innerText = currentStop + " fermate";
+            Localization.waitForLocale((ls, lv) => {
+                endStops.innerText = currentStop + " " + Localization.getString(StringKeys.Stops);
+            });
             endDist.innerText = dist + " km";
         }
+
+        Helpers.replaceLocaleStrings();
     },
     load: function(trip, currentStop, dist, aborted) {
         Helpers.readFile("/Templates/TripEnd.html", function(res) {

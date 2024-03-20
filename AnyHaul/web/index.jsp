@@ -22,6 +22,7 @@
         <script type="text/javascript" src="JS/TripSidebar.js"></script>
         <script type="text/javascript" src="JS/OngoingTripSidebar.js"></script>
         <script type="text/javascript" src="JS/TripEnd.js"></script>
+        <script type="text/javascript" src="JS/Localization.js"></script>
         <!--Leaflet-->
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
             integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
