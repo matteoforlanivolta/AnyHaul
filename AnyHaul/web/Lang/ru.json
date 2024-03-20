@@ -16,10 +16,10 @@
     "Next": "Continuă",
     "Pay": "Plata",
     "Aborted": "Cursa anulată",
-    "Return": "Opririle",
-    "NoData": "Avanpremiera",
-    "TripEnd": "Curent",
-    "Stops": "Fermate",
-    "Preview": "Anteprima",
-    "Ongoing": "In Corso"
+    "Return": "Capăt",
+    "NoData": "Nicio indicație",
+    "TripEnd": "Cursa Terminat",
+    "Stops": "Opririle",
+    "Preview": "Avanpremiera",
+    "Ongoing": "Curent"
 }
