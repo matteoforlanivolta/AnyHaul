@@ -16,6 +16,16 @@ const allowedLocales = [
     "ru"
 ];
 
+const localeStrings = [
+    "Italiano",
+    "English",
+    "عربي",
+    "Ελληνικά",
+    "Français",
+    "Español",
+    "Română"
+];
+
 var currentLocaleString = "it";
 var currentLocale;
 
@@ -50,6 +60,12 @@ Object.freeze(StringKeys);
 var localeReady = false;
 
 let Localization = {
+    getLocaleStrings: function() {
+        return localeStrings;
+    },
+    getLocaleIds: function() {
+        return allowedLocales;
+    },
     isReady: function() {
         return localeReady;
     },

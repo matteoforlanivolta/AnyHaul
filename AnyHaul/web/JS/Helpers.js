@@ -129,5 +129,9 @@ let Helpers = {
                 });
             }
         }
+    },
+    // Ritorna il valore in pixel di un unita' di viewport height (vh)
+    getVh: function(vh) {
+        return Math.round(window.innerHeight / (100 / vh));
     }
 }

@@ -581,6 +581,17 @@ span.size-32 {
     color: var(--theme-mid);
 }
 
+@keyframes LangPopupIN {
+    0% {
+        transform: scaleY(0) translateY(+50%);
+        opacity: 0%;
+    }
+    100% {
+        transform: scaleY(1) translateY(0);
+        opacity: 100%;
+    }
+}
+
 /* Versione "responsiva" (mobile) del CSS */
 @media only screen and (max-width: 800px) {
     #Sidebar {
@@ -624,6 +635,21 @@ span.size-32 {
 
     #LanguageFAB {
         top: calc(var(--header-height) + 30px);
+    }
+
+    #LangPopup {
+        width: 40vw !important;
+    }
+
+    @keyframes LangPopupIN {
+        0% {
+            transform: scaleY(0) translateY(-50%);
+            opacity: 0%;
+        }
+        100% {
+            transform: scaleY(1) translateY(0);
+            opacity: 100%;
+        }
     }
 }
 
@@ -696,6 +722,8 @@ span.size-48 {
 }
 
 #LanguageFAB {
+    z-index: 10;
+
     background-color: var(--brand-2);
     border: none;
     border-radius: 100px;
@@ -716,9 +744,41 @@ span.size-48 {
     user-select: none;
 
     transition: all 0.2s ease-in-out;
+
+    box-shadow: 5px 6px 10px 0 var(--shadow-color);
 }
 
 #LanguageFAB:hover {
     background-color: var(--theme-light);
     color: var(--brand-2);
+}
+
+#LanguageFAB:active {
+    background-color: var(--theme-mid);
+    color: var(--brand-2);
+}
+
+#LangPopup {
+    background-color: var(--theme-light);
+    border-radius: 30px;
+    box-shadow: 5px 6px 10px 0 var(--shadow-color);
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    width: 20vw;
+
+    animation: 0.2s ease-in-out LangPopupIN;
+}
+
+.LangElem {
+    padding: 10px;
+    border-radius: 20px;
+    transition: all 0.2s ease-in-out;
+}
+
+.LangElem:hover {
+    background-color: var(--theme-mid);
+    cursor: pointer;
 }

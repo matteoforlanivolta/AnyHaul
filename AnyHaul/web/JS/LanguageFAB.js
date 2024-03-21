@@ -5,7 +5,23 @@
 //
 // Tasto "fluttuante" per cambiare lingua
 
+var fabelem;
+var isfabopen = false;
+
 let LanguageFAB = {
+    isOpen: function() {
+        return isfabopen;
+    },
+    getElement: function() {
+        return fabelem;
+    },
+    close: function() {
+        if(isfabopen) {
+            var popup = document.getElementById("LangPopup");
+            popup.remove();
+        }
+        isfabopen = false;
+    },
     showPopup: function() {
         // Da implementare:
         // Calcolare spazio sopra e sotto al tasto,
@@ -13,12 +29,55 @@ let LanguageFAB = {
         // in posizione popup + padding + altezza popup (da definire in css)
 
         // :D gonna kms
+        if(!isfabopen) {
+            var style = getComputedStyle(fabelem);
+
+            console.log("fab top: " + style.top + "\n100vh/2: " + Helpers.getVh(100)/2);
+    
+            var popup = document.createElement("div");
+            popup.id = "LangPopup";
+            
+            var i = 0;
+            for(var l of Localization.getLocaleStrings()) {
+                var langElem = document.createElement("div");
+                langElem.className = "LangElem";
+                langElem.id = "Lang_" + Localization.getLocaleIds()[i];
+                langElem.setAttribute("lang", Localization.getLocaleIds()[i]);
+
+                langElem.innerText = l;
+                
+                popup.appendChild(langElem);
+
+                langElem.onclick = ((e) => {
+                    Localization.changeLang(e.target.getAttribute("lang"));
+                    LanguageFAB.close();
+                });
+
+                i++;
+            }
+    
+            popup.style.right = parseFloat(style.right, 10) + parseFloat(style.width, 10) + 'px';
+            document.body.appendChild(popup);
+
+            var popupStyle = getComputedStyle(popup);
+
+            console.log("popup h: " + popupStyle.height);
+
+            if(parseFloat(style.top, 10) > Helpers.getVh(100)/2) {
+                popup.style.top = parseFloat(style.top, 10) - parseFloat(style.height, 10) - parseFloat(popupStyle.height, 10) + 'px';
+            } else {
+                popup.style.top = parseFloat(style.top, 10) + parseFloat(style.height, 10) + 30 + 'px';
+            }
+
+        } else {
+            var popup = document.getElementById("LangPopup");
+            popup.remove();
+        }
+       
+        isfabopen = !isfabopen;
     },
     init: function() {
-        Helpers.readFile("/Templates/LanguageFAB.html", function(res) {
-            document.body.innerHTML += res;
-            IconLoader.load();
-        });
+        fabelem = document.getElementById("LanguageFAB");
     }
 };
 

@@ -108,6 +108,7 @@ let Gestures = {
     // Callback per gli eventi di ridimensionamento della pagina/finestra
     resizeHandler: function() {
         // Se siamo in dimensione mobile, abilitare le gesture
+        LanguageFAB.close();
         if(Helpers.isMobile()) {
             console.log("isMobile");
             scrolledElement.addEventListener('touchstart', Gestures.touchStarted);

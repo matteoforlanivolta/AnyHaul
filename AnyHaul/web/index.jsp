@@ -65,6 +65,9 @@
                 <% } %>
             </div>
         </sidebar>
+        <div onclick="LanguageFAB.showPopup()" id="LanguageFAB">
+            <icon>translate</icon>
+        </div>
         <div id="map"></div>
     </body>
 </html>
