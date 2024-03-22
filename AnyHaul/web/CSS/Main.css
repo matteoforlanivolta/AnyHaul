@@ -400,7 +400,9 @@ span.size-32 {
 
 
 /*PAGINA DEL PROFILO*/
-.Profilo{
+.Profilo {
+    display: flex;
+    flex-direction: column;
     bottom: 5%;
     border-radius: 15px;
     left: 7%;
@@ -409,11 +411,43 @@ span.size-32 {
     position: fixed;
     background-color: var(--theme-light);
     animation: 0.3s ease-out ProfiloIN;
+
+    align-items: center;
 }
+
+.ProfiloShifter {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    transform: translateY(-10%);
+}
+
+.ProfiloNome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    margin-left: 10px;
+}
+
+.CronologiaSpacer {
+    flex: 0.1;
+}
+
+.ContieniCronologia {
+    display: flex;
+    flex-direction: row;
+    align-content: center;
+    justify-content: center;
+    height: fit-content;
+}
+
 .ProfiloCentro{
-    left: 36%;
-    top: -60px;
-    position: absolute;
+    width: fit-content;
+    display: flex;
 }
 .ProfiloImage{
     width: 110px;
@@ -422,14 +456,12 @@ span.size-32 {
     font-size: 26px;
     top: 27px;
     width: 200px;
-    position: absolute;
     left: 105%;
 }
 .ProfiloSottoTitolo{
     font-size: 16px;
     top: 63px;
     width: 200px;
-    position: absolute;
     left: 105%;
 }
 .ProfiloTitoloVar{
@@ -439,35 +471,36 @@ span.size-32 {
 
 /*Cronologia del profilo*/
 .Cronologia{
-    left: 5%;
-    top: 15%;
-    height: 90%;
-    width: 37%;
-    position: absolute;
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    gap: 10px;
+    
 }
+
 .CronologiaTesto{
-    text-align: center;
-    left: 2%;
-    position: absolute;
     font-size: 24px;
-    width: 91%;
+    text-align: center;
 }
+
 .CronologiaDiv{
     border-radius: 10px;
     top: 36px;
-    position: absolute;
-    width: 100%;
-    height: 80%;
-    background-color: var(--theme-mid);
+    background-color: var(--theme-full);
+    border: none;
+    border-radius: 5px;
+    height: 100%;
+    padding: 10px;
 }
+
 .CronologiaPulsante{
-    position: relative;
     left: 95%;
     background-color: var(--theme-full);
     border: none;
     border-radius: 5px;
     width: 26px;
     height: 26px;
+    align-self: center;
 }
 .CronologiaIcon{
     color: white;
@@ -476,11 +509,11 @@ span.size-32 {
 
 /*PROGRESSI DEL PROFILO*/
 .Progressi{
-    right: 5%;
-    top: 15%;
-    height: 90%;
-    width: 37%;
-    position: absolute;
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    justify-content: center;
+    gap: 10px;
 }
 
 
@@ -592,6 +625,15 @@ span.size-32 {
     }
 }
 
+.ContenitoreProfilo {
+    display: flex;
+    flex-direction: row;
+    width: 90%;
+    gap: 2vw;
+    padding: 2vw;
+    height: 100%;
+}
+
 /* Versione "responsiva" (mobile) del CSS */
 @media only screen and (max-width: 800px) {
     #Sidebar {
@@ -650,6 +692,22 @@ span.size-32 {
             transform: scaleY(1) translateY(0);
             opacity: 100%;
         }
+    }
+
+    .ContenitoreProfilo {
+        flex-direction: column !important;
+        overflow: scroll !important;
+        align-items: center;
+    }
+
+    .Cronologia {
+        width: 100%;
+        height: 100vh;
+    }
+
+    .Progressi {
+        width: 100%;
+        height: 100vh;
     }
 }
 
@@ -768,6 +826,7 @@ span.size-48 {
     gap: 20px;
     padding: 20px;
     width: 20vw;
+    z-index: 50;
 
     animation: 0.2s ease-in-out LangPopupIN;
 }

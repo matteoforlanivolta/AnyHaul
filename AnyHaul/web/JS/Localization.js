@@ -60,6 +60,17 @@ Object.freeze(StringKeys);
 var localeReady = false;
 
 let Localization = {
+    getStoredLang: function() {
+        const storedLang = localStorage.getItem("lang");
+        if(storedLang == undefined) {
+            return "it";
+        } else {
+            return storedLang;
+        }
+    },
+    storeLang: function() {
+        localStorage.setItem("lang", currentLocaleString);
+    },
     getLocaleStrings: function() {
         return localeStrings;
     },
@@ -83,8 +94,12 @@ let Localization = {
         currentLocaleString = lang;
         currentLocale = JSON.parse(res);
         localeReady = true;
+
         console.log(currentLocale);
+
         Helpers.replaceLocaleStrings();
+
+        Localization.storeLang(currentLocaleString);
     },
     waitForLocale: function(cbk) {
         if(!localeReady) {
