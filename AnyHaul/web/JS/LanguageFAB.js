@@ -44,9 +44,15 @@ let LanguageFAB = {
                 langElem.id = "Lang_" + Localization.getLocaleIds()[i];
                 langElem.setAttribute("lang", Localization.getLocaleIds()[i]);
 
-                langElem.innerText = l;
+                var bandiera = document.createElement("img");
+                bandiera.className = "Bandiera";
+                bandiera.src ="Bandiere/" + Localization.getLocaleIds()[i] + ".svg";
+
+                var languageText = document.createTextNode(l);
                 
                 popup.appendChild(langElem);
+                langElem.appendChild(bandiera);
+                langElem.appendChild(languageText);
 
                 langElem.onclick = ((e) => {
                     Localization.changeLang(e.target.getAttribute("lang"));

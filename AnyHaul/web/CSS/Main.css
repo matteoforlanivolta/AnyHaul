@@ -19,10 +19,10 @@
     --sidebar-width-mob: 90vw;
     --sidebar-padding: 15px;
 }
-
 #rloc {
     display: none !important;
 }
+
 
 /* Creazione di un font personalizzato */
 @font-face {
@@ -113,7 +113,6 @@ body {
 
     animation: 0.4s ease-out HeaderIN;
 }
-
 .HeaderLink {
     text-decoration: none;
 }
@@ -141,7 +140,6 @@ body {
     
     animation: 0.6s ease-out SidebarIN;
 }
-
 #TripSidebar {
     position: fixed;
     max-height: 60vh;
@@ -163,7 +161,6 @@ body {
     
     animation: 0.6s ease-out SidebarIN;
 }
-
 #sidebar-content {
     display: flex;
     flex-direction: column;
@@ -173,18 +170,15 @@ body {
 
     overflow-y: scroll !important;
 }
-
 .ContieniFermata {
     display: flex;
     flex-direction: row;
 }
-
 .Sidebar-Icon {
     color: var(--theme-full);
     width: 10px;
     height: 10px;
 }
-
 .SidebarButton {
     display: flex;
     flex-direction: column;
@@ -211,16 +205,13 @@ body {
     -ms-user-select: none; /* IE 10 and IE 11 */
     user-select: none; /* Standard syntax */
 }
-
 .SidebarButton:hover {
     color: var(--theme-light);
     background-color: var(--theme-full);
 }
-
 .SidebarButton:active {
     background-color: var(--theme-light);
 }
-
 .SidebarButtonWide {
     display: flex;
     flex-direction: column;
@@ -247,16 +238,13 @@ body {
     -ms-user-select: none; /* IE 10 and IE 11 */
     user-select: none; /* Standard syntax */
 }
-
 .SidebarButtonWide:hover {
     color: var(--theme-light);
     background-color: var(--theme-full);
 }
-
 .SidebarButtonWide:active {
     background-color: var(--theme-light);
 }
-
 .SidebarButtonEnd {
     display: flex;
     flex-direction: column;
@@ -283,17 +271,14 @@ body {
     -ms-user-select: none; /* IE 10 and IE 11 */
     user-select: none; /* Standard syntax */
 }
-
 .SidebarButtonEnd:hover {
     color: white;
     background-color: rgb(224, 87, 87);
 }
-
 .SidebarButtonEnd:active {
     color: white;
     background-color: rgb(128, 19, 19);
 }
-
 #SidebarButtonContainer {
     display: flex;
     flex-direction: row;
@@ -301,36 +286,18 @@ body {
     justify-content: center;
     gap: 5px;
 }
-
 span.size-32 {
     color: var(--theme-full);
     font-size: 40px;
     font-variation-settings: 'OPSZ' 40;
 }
-
 .SidebarFermata {
     transition: all 1s ease-in-out;
 }
-
 .SidebarFermata.anim {
     animation: FermataAnim 0.4s ease-in-out;
 }
 
-@keyframes FermataAnim {
-    0% {
-        scale: 1;
-        rotate: 45deg;
-    }
-    50% {
-        scale: 2;
-        color: rgb(104, 189, 104);
-        rotate: -10deg;
-    }
-    100% {
-        scale: 1;
-        rotate: 0deg;
-    }
-}
 
 /*RICHIESTE*/
 #Richieste {
@@ -345,15 +312,12 @@ span.size-32 {
     -ms-user-select: none; /* IE 10 and IE 11 */
     user-select: none; /* Standard syntax */
 }
-
 #Richieste:hover {
     background-color: var(--theme-full);
 }
-
 #Richieste:active {
     background-color: var(--theme-light);
 }
-
 #RichiesteTitle {
     margin: 0;
 
@@ -365,7 +329,6 @@ span.size-32 {
     -ms-user-select: none; /* IE 10 and IE 11 */
     user-select: none; /* Standard syntax */
 }
-
 #RichiesteContainer {
     display: flex;
     flex-direction: column;
@@ -380,7 +343,6 @@ span.size-32 {
     -ms-user-select: none; /* IE 10 and IE 11 */
     user-select: none; /* Standard syntax */
 }
-
 .RichiesteProp {
     display: flex;
     flex-direction: row;
@@ -389,6 +351,7 @@ span.size-32 {
 
     height: fit-content;
 }
+
 
 /*MAPPA*/
 #map {
@@ -414,7 +377,6 @@ span.size-32 {
 
     align-items: center;
 }
-
 .ProfiloShifter {
     display: flex;
     flex-direction: column;
@@ -423,7 +385,6 @@ span.size-32 {
     align-items: center;
     transform: translateY(-10%);
 }
-
 .ProfiloNome {
     display: flex;
     flex-direction: column;
@@ -432,11 +393,9 @@ span.size-32 {
     height: 100%;
     margin-left: 10px;
 }
-
 .CronologiaSpacer {
     flex: 0.1;
 }
-
 .ContieniCronologia {
     display: flex;
     flex-direction: row;
@@ -444,7 +403,6 @@ span.size-32 {
     justify-content: center;
     height: fit-content;
 }
-
 .ProfiloCentro{
     width: fit-content;
     display: flex;
@@ -477,12 +435,10 @@ span.size-32 {
     gap: 10px;
     
 }
-
 .CronologiaTesto{
     font-size: 24px;
     text-align: center;
 }
-
 .CronologiaDiv{
     border-radius: 10px;
     top: 36px;
@@ -492,7 +448,6 @@ span.size-32 {
     height: 100%;
     padding: 10px;
 }
-
 .CronologiaPulsante{
     left: 95%;
     background-color: var(--theme-full);
@@ -533,6 +488,7 @@ span.size-32 {
 }
 
 
+/*FINE*/
 .EndBackground {
     position: fixed;
     left: 0;
@@ -549,7 +505,6 @@ span.size-32 {
     justify-content: center;
     animation: EndBGIN 0.5s ease-in-out;
 }
-
 .EndForeground {
     position: fixed;
     display: flex;
@@ -565,31 +520,25 @@ span.size-32 {
     box-shadow: 0 6px 20px 0 var(--shadow-color);
     animation: EndIN 0.25s ease-in-out;
 }
-
 .EndIcon {
     display: flex;
     flex-direction: row;
     align-items: center;
     gap: 10px;
 }
-
 .EndIconColor {
     color: var(--theme-full);
 }
-
 .EndEmoji {
     font-size: 100px;
     animation: EndEmojiIN 0.5s ease-in-out;
 }
-
 .EndTitle {
     font-size: 5vw;
 }
-
 .EndIcon {
     font-size: 2vw;
 }
-
 .EndButton {
     display: flex;
     flex-direction: row;
@@ -603,28 +552,14 @@ span.size-32 {
     color: var(--theme-full);
     transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
 }
-
 .EndButton:hover {
     background-color: var(--theme-full);
     color: var(--theme-light);
 }
-
 .EndButton:active {
     background-color: var(--brand-2);
     color: var(--theme-mid);
 }
-
-@keyframes LangPopupIN {
-    0% {
-        transform: scaleY(0) translateY(+50%);
-        opacity: 0%;
-    }
-    100% {
-        transform: scaleY(1) translateY(0);
-        opacity: 100%;
-    }
-}
-
 .ContenitoreProfilo {
     display: flex;
     flex-direction: row;
@@ -633,6 +568,7 @@ span.size-32 {
     padding: 2vw;
     height: 100%;
 }
+
 
 /* Versione "responsiva" (mobile) del CSS */
 @media only screen and (max-width: 800px) {
@@ -710,13 +646,109 @@ span.size-32 {
         height: 100vh;
     }
 }
-
 span.size-48 {
     font-size: 48px;
     font-variation-settings: 'OPSZ' 48;
 }
 
+
+/*LINGUE*/
+#LanguageFAB {
+    z-index: 10;
+
+    background-color: var(--brand-2);
+    border: none;
+    border-radius: 100px;
+    height: 6vh;
+    width: 6vh;
+    position: fixed;
+    color: var(--theme-light);
+    right: 10px;
+    bottom: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 4px;
+
+    cursor: pointer;
+    user-select: none;
+
+    transition: all 0.2s ease-in-out;
+
+    box-shadow: 5px 6px 10px 0 var(--shadow-color);
+
+    animation: 0.4s ease-out LanguageButtonIn;
+}
+#LanguageFAB:hover {
+    height: 7vh;
+    width: 7vh;
+}
+#LanguageFAB:active {
+    background-color: var(--theme-mid);
+    color: var(--brand-2);
+}
+#LangPopup {
+    background-color: var(--theme-mid);
+    border-radius: 15px;
+    box-shadow: 5px 6px 10px 0 var(--shadow-color);
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    width: 16vw;
+    z-index: 50;
+
+    transition: 0.2s ease-in-out;
+    animation: 0.2s ease-in-out LangPopupIN;
+}
+.LangElem {
+    font-size: 17px;
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    background: none;
+    padding: 8px;
+    border-radius: 9px;
+    transition: all 0.1s ease-in-out;
+}
+.LangElem:hover {
+    color: var(--theme-full);
+    background-color: var(--theme-light);
+    cursor: pointer;
+}
+.Bandiera {
+    padding-right: 10px;
+    height: auto;
+    width: 40px;
+}
+
 /*Animazioni*/
+@keyframes FermataAnim {
+    0% {
+        scale: 1;
+        rotate: 45deg;
+    }
+    50% {
+        scale: 2;
+        color: rgb(104, 189, 104);
+        rotate: -10deg;
+    }
+    100% {
+        scale: 1;
+        rotate: 0deg;
+    }
+}
+@keyframes LangPopupIN {
+    0% {
+        transform: translateX(100%);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
 @keyframes EndEmojiIN {
     0% {
         scale: 4;
@@ -727,7 +759,6 @@ span.size-48 {
         rotate: 0deg;
     }
 }
-
 @keyframes EndBGIN {
     0% {
         opacity: 0%;
@@ -736,7 +767,6 @@ span.size-48 {
         opacity: 100%;
     }
 }
-
 @keyframes EndIN {
     0% {
         scale: 0;
@@ -745,13 +775,20 @@ span.size-48 {
         scale: 1;
     }
 }
-
 @keyframes SidebarIN {
     0% {
       transform: translateX(-100%);
     }
     100% {
       transform: translateX(0);
+    }
+}
+@keyframes LanguageButtonIn {
+    0% {
+        transform: translateX(100%);
+    }
+    100% {
+        transform: translateX(0);
     }
 }
 @keyframes SidebarINMobile {
@@ -777,67 +814,4 @@ span.size-48 {
     100% {
         transform: translateY(0);
     }
-}
-
-#LanguageFAB {
-    z-index: 10;
-
-    background-color: var(--brand-2);
-    border: none;
-    border-radius: 100px;
-    height: 5vh;
-    width: 5vh;
-    position: fixed;
-    color: var(--theme-light);
-    right: 10px;
-    bottom: 30px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 15px;
-
-    cursor: pointer;
-    user-select: none;
-
-    transition: all 0.2s ease-in-out;
-
-    box-shadow: 5px 6px 10px 0 var(--shadow-color);
-}
-
-#LanguageFAB:hover {
-    background-color: var(--theme-light);
-    color: var(--brand-2);
-}
-
-#LanguageFAB:active {
-    background-color: var(--theme-mid);
-    color: var(--brand-2);
-}
-
-#LangPopup {
-    background-color: var(--theme-light);
-    border-radius: 30px;
-    box-shadow: 5px 6px 10px 0 var(--shadow-color);
-    position: fixed;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding: 20px;
-    width: 20vw;
-    z-index: 50;
-
-    animation: 0.2s ease-in-out LangPopupIN;
-}
-
-.LangElem {
-    padding: 10px;
-    border-radius: 20px;
-    transition: all 0.2s ease-in-out;
-}
-
-.LangElem:hover {
-    background-color: var(--theme-mid);
-    cursor: pointer;
 }
