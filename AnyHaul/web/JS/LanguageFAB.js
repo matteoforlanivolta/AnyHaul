@@ -54,6 +54,19 @@ let LanguageFAB = {
                 langElem.appendChild(bandiera);
                 langElem.appendChild(languageText);
 
+
+                if(Localization.getLocaleIds()[i] == Localization.getLoadedLocaleString()) {
+                    var spacer = document.createElement("div");
+                    spacer.classList.add("Spacer");
+                    langElem.appendChild(spacer);
+
+                    var checkIcon = document.createElement("span");
+                    checkIcon.classList.add("material-symbols-outlined");
+                    langElem.classList.add("ActiveLang");
+                    checkIcon.innerText = "check";
+                    langElem.appendChild(checkIcon);
+                }
+
                 langElem.onclick = ((e) => {
                     Localization.changeLang(e.target.getAttribute("lang"));
                     LanguageFAB.close();
@@ -62,7 +75,7 @@ let LanguageFAB = {
                 i++;
             }
     
-            popup.style.right = parseFloat(style.right, 10) + parseFloat(style.width, 10) + 'px';
+            popup.style.right = style.right;
             document.body.appendChild(popup);
 
             var popupStyle = getComputedStyle(popup);
@@ -70,11 +83,10 @@ let LanguageFAB = {
             console.log("popup h: " + popupStyle.height);
 
             if(parseFloat(style.top, 10) > Helpers.getVh(100)/2) {
-                popup.style.top = parseFloat(style.top, 10) - parseFloat(style.height, 10) - parseFloat(popupStyle.height, 10) + 'px';
+                popup.style.top = parseFloat(style.top, 10) - (parseFloat(style.height, 10)/2) - parseFloat(popupStyle.height, 10) + 'px';
             } else {
-                popup.style.top = parseFloat(style.top, 10) + parseFloat(style.height, 10) + 30 + 'px';
+                popup.style.top = parseFloat(style.top, 10) + parseFloat(style.height, 10) + 10 + 'px';
             }
-
         } else {
             var popup = document.getElementById("LangPopup");
             popup.remove();

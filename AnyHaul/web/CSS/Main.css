@@ -53,6 +53,9 @@ body {
     z-index: 0;
 }
 
+.Spacer {
+    flex: 1;
+}
 
 /*HEADER*/
 .HeaderIcon {
@@ -570,6 +573,17 @@ span.size-32 {
 }
 
 
+@keyframes LangPopupIN {
+    0% {
+        transform: scaleY(0) translateY(+100%);
+        opacity: 0%;
+    }
+    100% {
+        transform: scaleY(1) translateY(0);
+        opacity: 100%;
+    }
+}
+
 /* Versione "responsiva" (mobile) del CSS */
 @media only screen and (max-width: 800px) {
     #Sidebar {
@@ -621,7 +635,7 @@ span.size-32 {
 
     @keyframes LangPopupIN {
         0% {
-            transform: scaleY(0) translateY(-50%);
+            transform: scaleY(0) translateY(-100%);
             opacity: 0%;
         }
         100% {
@@ -659,8 +673,8 @@ span.size-48 {
     background-color: var(--brand-2);
     border: none;
     border-radius: 100px;
-    height: 6vh;
-    width: 6vh;
+    height: 7vh;
+    width: 7vh;
     position: fixed;
     color: var(--theme-light);
     right: 10px;
@@ -681,24 +695,27 @@ span.size-48 {
 
     animation: 0.4s ease-out LanguageButtonIn;
 }
+
 #LanguageFAB:hover {
-    height: 7vh;
-    width: 7vh;
+    background-color: var(--theme-light);
+    color: var(--brand-2);
 }
+
 #LanguageFAB:active {
     background-color: var(--theme-mid);
     color: var(--brand-2);
 }
+
 #LangPopup {
-    background-color: var(--theme-mid);
-    border-radius: 15px;
+    background-color: var(--theme-light);
+    border-radius: 30px;
     box-shadow: 5px 6px 10px 0 var(--shadow-color);
     position: fixed;
     display: flex;
     flex-direction: column;
     gap: 6px;
     padding: 10px;
-    width: 16vw;
+    width: 24vw;
     z-index: 50;
 
     transition: 0.2s ease-in-out;
@@ -711,18 +728,27 @@ span.size-48 {
     align-items: center;
     background: none;
     padding: 8px;
-    border-radius: 9px;
+    border-radius: 100px;
     transition: all 0.1s ease-in-out;
+    width: calc(100% - (8px)*2);
+    gap: 10px;
 }
+
 .LangElem:hover {
     color: var(--theme-full);
-    background-color: var(--theme-light);
+    background-color: var(--theme-mid);
     cursor: pointer;
 }
+
+.ActiveLang {
+    color: var(--theme-full);
+    background-color: var(--theme-mid);
+}
+
 .Bandiera {
-    padding-right: 10px;
     height: auto;
-    width: 40px;
+    width: 30px;
+    border-radius: 5px;
 }
 
 /*Animazioni*/
@@ -741,14 +767,7 @@ span.size-48 {
         rotate: 0deg;
     }
 }
-@keyframes LangPopupIN {
-    0% {
-        transform: translateX(100%);
-    }
-    100% {
-        transform: translateX(0);
-    }
-}
+
 @keyframes EndEmojiIN {
     0% {
         scale: 4;

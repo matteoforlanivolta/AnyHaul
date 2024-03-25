@@ -119,6 +119,8 @@ let LeafletMap = {
 
         stops.innerHTML = "";
 
+        var stopIndex = 0;
+        var compIndex = 0;
         currentTrip.stops.forEach((stop) => {
             var stopContainer = document.createElement("div");
             stopContainer.className = "ContieniFermata";
@@ -131,9 +133,11 @@ let LeafletMap = {
             checkIcon.classList.add("size-32");
             checkIcon.classList.add("SidebarFermata");
 
-            if(stop.done) {
+            if(stop.done && compIndex < stopIndex) {
+                console.log(checkIcon);
                 checkIcon.classList.remove("anim");
                 checkIcon.classList.add("anim");
+                compIndex++;
             } 
 
             stopContainer.appendChild(checkIcon);
@@ -151,6 +155,8 @@ let LeafletMap = {
             stopStatus.setAttribute("locs", (stop.done) ? "Done" : "NotDone")
 
             textContainer.appendChild(stopStatus);
+
+            stopIndex++;
         });
 
         Helpers.replaceLocaleStrings();
