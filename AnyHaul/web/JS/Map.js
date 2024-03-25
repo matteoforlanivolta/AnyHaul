@@ -25,21 +25,21 @@ const userIcon = L.icon({
 });
 
 const pinDone = L.icon({
-    iconUrl: "Assets/PinDone.png",
-    iconSize: [24, 43.5],
-    iconAnchor: [24/2, 43.5/2]
+    iconUrl: "Assets/Pin2Done.png",
+    iconSize: [37.49, 43.5],
+    iconAnchor: [37.49/2, 43.5]
 });
 
 const pinNotDone = L.icon({
-    iconUrl: "Assets/PinNotDone.png",
-    iconSize: [24, 43.5],
-    iconAnchor: [24/2, 43.5/2]
+    iconUrl: "Assets/Pin2NotDone.png",
+    iconSize: [37.49, 43.5],
+    iconAnchor: [37.49/2, 43.5]
 });
 
 const pinNeutral = L.icon({
-    iconUrl: "Assets/PinNeutral.png",
-    iconSize: [24, 43.5],
-    iconAnchor: [24/2, 43.5/2]
+    iconUrl: "Assets/Pin2Neutral.png",
+    iconSize: [37.49, 43.5],
+    iconAnchor: [37.49/2, 43.5]
 });
 
 let LeafletMap = {
@@ -201,7 +201,13 @@ let LeafletMap = {
             lineOptions: {
                 styles: [{color: "#4b9cfe"}]
             },
-            show: false
+            show: false,
+            createMarker: function(i, w, n) {
+                return L.marker(w.latLng, {
+                    icon: pinNeutral,
+                    draggable: false
+                });
+            }
         }).addTo(map);
 
         if(document.getElementById("triplen") != undefined) {
@@ -227,11 +233,13 @@ let LeafletMap = {
                 var marker;
                 if(trip.stops[i].done) {
                     marker = L.marker(w.latLng, {
-                        icon: pinDone
+                        icon: pinDone,
+                        draggable: false
                     });
                 } else {
                     marker = L.marker(w.latLng, {
-                        icon: pinNotDone
+                        icon: pinNotDone,
+                        draggable: false
                     });
                 }
 
