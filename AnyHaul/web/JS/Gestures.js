@@ -48,6 +48,8 @@ let Gestures = {
             var currentTop = parseFloat(comp.getPropertyValue("top"), 10);
     
             // Otteniamo lo stile calcolato dell'header
+            header = document.getElementById("Header");
+
             var headerComp = window.getComputedStyle(header);
             var headerHeight = parseFloat(headerComp.getPropertyValue("height"), 10);
     
