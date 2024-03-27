@@ -16,6 +16,11 @@
 ["Percorso 4"]
 ("Hauler", 45.30155, 9.49235, false)
 ("Penny Market", 45.30445, 9.49788, false)
+{
+    "Banane"
+    "Fanum Tax"
+    "Rizzler Juice"
+}
 ("Via Giovanni XXIII, 9", 45.30336, 9.49852, false)
 
 ["Percorso 5"]

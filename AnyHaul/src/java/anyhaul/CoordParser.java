@@ -98,23 +98,63 @@ public class CoordParser {
         
         List<CoordTrip> trips = new ArrayList<CoordTrip>();
         
+        CoordStop lastStop = null;
+        boolean readingList = false;
+        
+        int indexLinea = 1;
+        
         while(fileScanner.hasNextLine()) {
             String line = fileScanner.nextLine();
             strtok = new StringTokenizer(line, TOKENS_RULE);
-            if(strtok.hasMoreTokens()) {
+            if(strtok.hasMoreTokens() && !readingList) {
                 String token = strtok.nextToken();
                 
                 CoordTrip nextCoord = this.parseTrip(line, token);
                 if(nextCoord != null) {
+                    lastStop = null;
                     trips.add(nextCoord);
                 }
                 
                 CoordStop stop = this.parseStop(line, token);
                 if(stop != null) {
+                    lastStop = stop;
                     trips.get(trips.size()-1).addStop(stop);
                 }
-                
             }
+            
+            if(line.startsWith("{")) {
+                if(lastStop == null || readingList) {
+                    System.out.println("Syntax error nelle coordinate, linea (caso start) " + indexLinea);
+                } else {
+                    readingList = true;
+                    System.out.println("Inizio Lettura");
+                    continue;
+                }
+            }
+            
+            if(line.startsWith("}")) {
+                if(readingList) {
+                    readingList = false;
+                    System.out.println("Fine Lettura");
+                    continue;
+                } else {
+                    System.out.println("Syntax error nelle coordinate, linea (caso end) " + indexLinea);
+                }
+            }
+            
+            if(readingList && lastStop != null) {
+                String trimmed = line.trim();
+                if(trimmed.startsWith("\"") && trimmed.endsWith(("\""))) {
+                    String product = trimmed.replace("\"", "");
+                    System.out.println("=========Lista: " + product);
+                    lastStop.addProduct(product);
+                } else {
+                    System.out.println("Syntax error nelle coordinate, linea (caso str) " + indexLinea);                    
+                }
+            }
+            
+            
+            indexLinea += 1;
         }
         
         return trips;

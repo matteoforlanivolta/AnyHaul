@@ -57,6 +57,7 @@
                 %>
                 <script>
                     var trips = JSON.parse("<%=tripJSONs %>");
+                    console.log(trips);
                 </script>
                 <% for(int i = 0; i < trips.size(); i++) { %>
                 <div onclick="TripSidebar.load(trips[<%=i %>])" id="Richieste">

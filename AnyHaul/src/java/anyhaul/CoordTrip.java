@@ -55,6 +55,7 @@ public class CoordTrip {
             objStop.put("lat", stops.get(i).getLatitude());
             objStop.put("long", stops.get(i).getLongitude());
             objStop.put("done", stops.get(i).isDone());
+            objStop.put("products", stops.get(i).getProducts());
             
             jsonStops.put(objStop);
         }
