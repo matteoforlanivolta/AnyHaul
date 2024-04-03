@@ -13,6 +13,8 @@ let TripEnd = {
         var endStops = document.getElementById("EndStops");
         var endDist = document.getElementById("EndDist");
         var endTitle = document.getElementById("EndTitle");
+        var endLangFAB = document.getElementById("LanguageFAB"); //assegna LanguageFAB ad una variabile, e poi la nasconde
+            endLangFAB.style.display = "none";
 
         if(aborted) {
             var endEmoji = document.getElementById("EndEmoji");
