@@ -36,26 +36,33 @@ let LanguageFAB = {
     
             var popup = document.createElement("div");
             popup.id = "LangPopup";
+
+            //Ordine
+            var Ordine = ["it","en","es","fr","ru","ar","el"];
             
             var i = 0;
-            for(var l of Localization.getLocaleStrings()) {
+            var y = 0;
+            for(const Figlio of Ordine) {
+                console.log(Figlio);
+                console.log(y);
+                y = y +1 ;
                 var langElem = document.createElement("div");
                 langElem.className = "LangElem";
-                langElem.id = "Lang_" + Localization.getLocaleIds()[i];
-                langElem.setAttribute("lang", Localization.getLocaleIds()[i]);
+                langElem.id = "Lang_" + Figlio;
+                langElem.setAttribute("lang", Figlio);
 
                 var bandiera = document.createElement("img");
                 bandiera.className = "Bandiera";
-                bandiera.src ="Bandiere/" + Localization.getLocaleIds()[i] + ".svg";
-
-                var languageText = document.createTextNode(l);
+                bandiera.src ="Bandiere/" + Figlio + ".svg";
+                   
+                var languageText = document.createTextNode(Figlio);
                 
                 popup.appendChild(langElem);
                 langElem.appendChild(bandiera);
                 langElem.appendChild(languageText);
 
 
-                if(Localization.getLocaleIds()[i] == Localization.getLoadedLocaleString()) {
+                if(Figlio == Localization.getLoadedLocaleString()) {
                     var spacer = document.createElement("div");
                     spacer.classList.add("Spacer");
                     langElem.appendChild(spacer);
