@@ -9,21 +9,21 @@
 const allowedLocales = [
     "it",
     "en",
+    "es",
+    "fr",
+    "ru",
     "ar",
     "el",
-    "fr",
-    "es",
-    "ru"
 ];
 
 const localeStrings = [
     "Italiano",
     "English",
-    "عربي",
-    "Ελληνικά",
-    "Français",
     "Español",
-    "Română"
+    "Français",
+    "Română",
+    "عربي",
+    "Ελληνικά"
 ];
 
 var currentLocaleString = "it";
