@@ -43,7 +43,7 @@ public class CoordTrip {
         return stops.toArray(new CoordStop[0]);
     }
     
-    public String toJson() {
+    public JSONObject toJsonObj() {
         JSONObject obj = new JSONObject();
         obj.put("name", this.name);
         
@@ -61,6 +61,12 @@ public class CoordTrip {
         }
         
         obj.put("stops", jsonStops);
+        
+        return obj;
+    }
+    
+    public String toJson() {
+        JSONObject obj = this.toJsonObj();
         
         return StringEscapeUtils.escapeEcmaScript(obj.toString());
     }

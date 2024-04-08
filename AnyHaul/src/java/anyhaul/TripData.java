@@ -5,6 +5,10 @@
 package anyhaul;
 
 import java.time.LocalTime;
+import java.util.List;
+import java.util.ArrayList;
+
+import org.json.JSONObject;
 
 /**
  *
@@ -12,6 +16,10 @@ import java.time.LocalTime;
  */
 public class TripData {
     public CoordTrip trip;
+    
+    public TripData() {
+        timeTaken = LocalTime.now();
+    }
     
     public int getCompleted() {
         CoordStop[] stops = trip.getStops();
@@ -23,6 +31,32 @@ public class TripData {
         }
         
         return res;
+    }
+    
+    public String toJson() {
+        JSONObject root = new JSONObject();
+        JSONObject tripJson = this.trip.toJsonObj();
+        
+        root.put("trip", tripJson);
+        
+        root.put("timeTaken", timeTaken.toString());
+        
+        return root.toString();
+    }
+    
+    public String append(List<TripData> data) {
+        JSONObject root = new JSONObject();
+        data.add(this);
+        root.put("records", data);
+        
+        return root.toString();
+    }
+    
+    public List<TripData> fromJson(String json) {
+        JSONObject root = new JSONObject(json);
+        List<TripData> data = (List<TripData>)root.get("records");
+        
+        return data;
     }
     
     public LocalTime timeTaken;
