@@ -7,6 +7,7 @@ package anyhaul;
 import java.time.LocalTime;
 import java.util.List;
 import java.util.ArrayList;
+import org.json.JSONArray;
 
 import org.json.JSONObject;
 
@@ -44,19 +45,41 @@ public class TripData {
         return root.toString();
     }
     
+    public JSONObject toJsonObj() {
+        JSONObject root = new JSONObject();
+        JSONObject tripJson = this.trip.toJsonObj();
+        
+        root.put("trip", tripJson);
+        
+        root.put("timeTaken", timeTaken.toString());
+        
+        return root;
+    }
+    
     public String append(List<TripData> data) {
         JSONObject root = new JSONObject();
+        
         data.add(this);
-        root.put("records", data);
+        
+        JSONArray records = new JSONArray();
+        
+        for(int i = 0; i < data.size(); i++) {
+            records.put(data.get(i).toJsonObj());
+        }
+        
+        root.put("records", records);
         
         return root.toString();
     }
     
     public List<TripData> fromJson(String json) {
         JSONObject root = new JSONObject(json);
-        List<TripData> data = (List<TripData>)root.get("records");
         
-        return data;
+        JSONArray data = root.getJSONArray("records");
+        
+        System.out.println("fromJson: " + data.toList());
+        
+        return null;
     }
     
     public LocalTime timeTaken;

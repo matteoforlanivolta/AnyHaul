@@ -1,16 +1,31 @@
 ["Percorso 1"]
 ("Hauler", 45.30155, 9.49235, false)
 ("Farmacia Comunale 5", 45.30223, 9.48604, false)
+{
+    "Banane"
+    "Fanum Tax"
+    "Rizzler Juice"
+}
 ("Via Dossenina, 3", 45.30592, 9.49465, false)
 
 ["Percorso 2"]
 ("Hauler", 45.30155, 9.49235, false)
 ("Carrefour Market", 45.30306, 9.50799, false)
+{
+    "Banane"
+    "Fanum Tax"
+    "Rizzler Juice"
+}
 ("V.le Italia, 109", 45.29665, 9.51469, false)
 
 ["Percorso 3"]
 ("Hauler", 45.30155, 9.49235, false)
 ("Panetteria La Barca", 45.31694, 9.50698, false)
+{
+    "Banane"
+    "Fanum Tax"
+    "Rizzler Juice"
+}
 ("C.so Adda, 18", 45.31584, 9.50554, false)
 
 ["Percorso 4"]
@@ -26,5 +41,15 @@
 ["Percorso 5"]
 ("Hauler", 45.30155, 9.49235, false)
 ("Farmacia Comunale 4", 45.30695, 9.49564, false)
+{
+    "Banane"
+    "Fanum Tax"
+    "Rizzler Juice"
+}
 ("Carrefour Express", 45.30916, 9.49797, false)
+{
+    "Banane"
+    "Fanum Tax"
+    "Rizzler Juice"
+}
 ("V.le Trento Trieste, 35", 45.30884, 9.5004, false)

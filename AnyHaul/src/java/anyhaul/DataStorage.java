@@ -26,7 +26,7 @@ import org.apache.commons.codec.digest.DigestUtils;
 // Funzioni di storage
 // Per info sull'implementazione consultare l'issue #7
 public class DataStorage {
-	// Rimuove tutti i punti da una stringa contenente un indirizzo IP pubblico e ritorna l'hash SHA1 della stringa risultante.
+    // Rimuove tutti i punti da una stringa contenente un indirizzo IP pubblico e ritorna l'hash SHA1 della stringa risultante.
     public String encodeClientAddr(String plainAddr) {
         String res = plainAddr.replace(".", "");
         return DigestUtils.sha1Hex(res);
@@ -54,13 +54,13 @@ public class DataStorage {
     	// Java != C++ e ci obbliga a catchare le exception
     	// Non mi piace Java :(
         try {
-        	// Spaghetti in arrivo
+        // Spaghetti in arrivo
             if(this.userRecordExists(encodedAddr)) {
             	// Boh, si fa cosi' a leggere un file in una stringa? Di nuovo, non mi piace Java
                 StringBuilder contentBuilder = new StringBuilder();
 
-				// Di nuovo sta cosa delle exception. E poi ignoriamo quell'espressione lunghissima
-				// che potrebbe essere probabilmente rimpiazzata con `this.getUserRecordPath` (my bad)
+		// Di nuovo sta cosa delle exception. E poi ignoriamo quell'espressione lunghissima
+                // che potrebbe essere probabilmente rimpiazzata con `this.getUserRecordPath` (my bad)
                 try (Stream<String> stream = Files.lines(Paths.get(this.getBasePath(), encodedAddr + ".json"), StandardCharsets.UTF_8)) {
                     stream.forEach(s -> contentBuilder.append(s).append("\n"));
                 } catch (IOException e) {
@@ -68,8 +68,8 @@ public class DataStorage {
                   // oops! no exception handler for you!
                 }
 
-				// Due oggetti sono meglio di uno, tanto la RAM e' infinita :P
-				// L'ho gia' detto che non mi piace Java?
+		// Due oggetti sono meglio di uno, tanto la RAM e' infinita :P
+		// L'ho gia' detto che non mi piace Java?
                 String userRead = contentBuilder.toString();  
 
                 // Metodo molto stupido per creare un'array di TripData con quelli esistenti nel file e quello nuovo
@@ -95,10 +95,18 @@ public class DataStorage {
                 // Di nuovo questo coso
                 TripData read = new TripData();
                 read.trip = new CoordTrip("prova");
+                read.trip.addStop(new CoordStop("Prova", 0, 0));
+                
                 List<TripData> dummy = new ArrayList<TripData>();
                 
                 dummy.add(read);
-                userRecord.write(read.append(dummy));
+                
+                String res = read.append(dummy);
+                System.out.println(res);
+                //System.out.println(dummy.get(0).trip.toJson());
+                
+                userRecord.write(res);
+                userRecord.close();
             }
             
         } catch (IOException ex) {

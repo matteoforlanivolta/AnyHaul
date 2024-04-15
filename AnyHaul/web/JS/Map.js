@@ -128,17 +128,18 @@ let LeafletMap = {
             stops.appendChild(stopContainer);
 
             var checkIcon = document.createElement("span");
-            checkIcon.innerHTML = (stop.done) ? "check" : "distance";
+            checkIcon.innerHTML = "distance";
             checkIcon.classList.add("material-symbols-outlined");
             checkIcon.classList.add("size-32");
             checkIcon.classList.add("SidebarFermata");
 
-            if(stop.done && compIndex < stopIndex) {
+            if(stop.done && checkIcon.innerHTML != "check") {
                 console.log(checkIcon);
+                checkIcon.innerHTML = "check";
                 checkIcon.classList.remove("anim");
                 checkIcon.classList.add("anim");
                 compIndex++;
-            } 
+            }
 
             stopContainer.appendChild(checkIcon);
 
@@ -173,6 +174,9 @@ let LeafletMap = {
                 [currentTrip.stops[posIndex].lat, currentTrip.stops[posIndex].lon],
                 { icon: userIcon }
             ).addTo(map);
+
+            OngoingTripSidebar.checkHasProducts();
+
         } else {
             // Gestire termine corsa
             LeafletMap.endTrip(false);

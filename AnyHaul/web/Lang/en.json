@@ -21,5 +21,7 @@
     "TripEnd": "Trip Completed",
     "Stops": "Stops",
     "Preview": "Preview",
-    "Ongoing": "On going"
+    "Ongoing": "On going",
+    "Checkout": "Checkout",
+    "Cart": "Cart"
 }

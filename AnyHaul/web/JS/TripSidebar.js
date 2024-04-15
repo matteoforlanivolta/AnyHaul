@@ -18,7 +18,7 @@ let TripSidebar = {
     fillData: function(trip) {
         var tripStruct = new CoordTrip(trip["name"], []);
         for(var i = 0; i < trip["stops"].length; i++) {
-            var currentStop = new CoordStop(trip["stops"][i]["name"], trip["stops"][i]["lat"], trip["stops"][i]["long"], trip["stops"][i]["done"]);
+            var currentStop = new CoordStop(trip["stops"][i]["name"], trip["stops"][i]["lat"], trip["stops"][i]["long"], trip["stops"][i]["done"], trip["stops"][i]["products"]);
             console.log(currentStop);
             tripStruct.stops.push(currentStop);
         }

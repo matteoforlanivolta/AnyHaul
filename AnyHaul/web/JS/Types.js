@@ -11,11 +11,12 @@
 // Coordinate
 // Stato (fatto/non fatto)
 class CoordStop {
-    constructor(name, lat, lon, done) {
+    constructor(name, lat, lon, done, products) {
         this.name = name;
         this.lat = lat;
         this.lon = lon;
         this.done = done;
+        this.products = products;
     }
 }
 

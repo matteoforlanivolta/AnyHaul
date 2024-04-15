@@ -10,6 +10,8 @@
     --brand-4: #000000;
     --brand-5: #5271ff;
     --shadow-color: #2a3a8325;
+    --disabled: #cfcfcf;
+    --disabled-front: #7b7b7b;
 
     --header-height: 8vh;
     --header-pad: 1vw;
@@ -89,6 +91,8 @@ body {
     border-radius: 1000px;
     background-color: var(--theme-mid);
     transition: background-color .2s ease-in-out;
+
+    cursor: pointer;
 }
 .HeaderButton:hover {
     background-color: var(--theme-full);
@@ -184,6 +188,8 @@ body {
     height: 10px;
 }
 .SidebarButton {
+    border: none;
+
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -208,6 +214,7 @@ body {
     webkit-user-select: none; /* Safari */
     -ms-user-select: none; /* IE 10 and IE 11 */
     user-select: none; /* Standard syntax */
+    cursor: pointer;
 }
 .SidebarButton:hover {
     color: var(--theme-light);
@@ -216,6 +223,90 @@ body {
 .SidebarButton:active {
     background-color: var(--theme-light);
 }
+
+.SidebarButton[disabled] {
+    background-color: var(--disabled);
+    color: var(--disabled-front);
+    cursor: not-allowed;
+}
+
+.BackContainer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: start;
+    gap: 10px;
+}
+
+#BackTitle {
+    color: var(--brand-1);
+}
+
+#SidebarBack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--theme-full);
+
+    width: 40px;
+    height: 40px;
+
+    font-size: medium;
+
+    border-radius: 20px;
+    background-color: var(--theme-mid);
+
+    transition: background-color 0.25s ease-in-out;
+
+    webkit-user-select: none; /* Safari */
+    -ms-user-select: none; /* IE 10 and IE 11 */
+    user-select: none; /* Standard syntax */
+    cursor: pointer;
+}
+
+#SidebarBack:hover {
+    color: var(--theme-light);
+    background-color: var(--theme-full);
+}
+
+#SidebarBack:active {
+    background-color: var(--theme-light);
+}
+
+#Barcode {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--theme-full);
+
+    width: 40px;
+    height: 40px;
+
+    font-size: medium;
+
+    border-radius: 20px;
+    background-color: var(--theme-mid);
+
+    transition: background-color 0.25s ease-in-out;
+
+    webkit-user-select: none; /* Safari */
+    -ms-user-select: none; /* IE 10 and IE 11 */
+    user-select: none; /* Standard syntax */
+}
+
+#Barcode:hover {
+    color: var(--theme-light);
+    background-color: var(--theme-full);
+}
+
+#Barcode:active {
+    background-color: var(--theme-light);
+}
+
 .SidebarButtonWide {
     display: flex;
     flex-direction: column;
@@ -274,6 +365,8 @@ body {
     webkit-user-select: none; /* Safari */
     -ms-user-select: none; /* IE 10 and IE 11 */
     user-select: none; /* Standard syntax */
+
+    cursor: pointer;
 }
 .SidebarButtonEnd:hover {
     color: white;
