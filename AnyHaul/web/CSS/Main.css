@@ -37,6 +37,11 @@
     font-family: GoogleSans;
     src: url(../Fonts/ProductSans-Medium.ttf);
 }
+@font-face {
+    font-family: GoogleSans;
+    src: url(../Fonts/ProductSans-Regular.ttf);
+    font-weight: lighter;
+}
 
 
 /*Applicazione di attributi a tutta la pagina*/
@@ -741,6 +746,93 @@ span.size-32 {
     }
 }
 
+.ChiSiamoOverlay {
+    position: fixed;
+    overflow: hidden;
+    z-index: 3;
+    top: calc((122vh / 2) - 50%);
+}
+
+.ChiSiamoContent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    height: calc((122vh / 2));
+    position: fixed;
+    width: 50%;
+    z-index: 4;
+    gap: 10px;
+}
+
+.ChiSiamoTitle {
+    font-size: 8vmax;
+}
+
+.ChiSiamoText {
+    font-weight: lighter;
+    font-size: 2vmax;
+}
+
+.ChiSiamoButtonContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    width: 90%;
+    gap: 10px;
+}
+
+.ChiSiamoButton {
+    width: 20vw;
+    height: 5vh;
+
+    font-size: 20px;
+    font-weight: bold;
+    
+    background-color: var(--theme-mid);
+    color: var(--theme-full);
+
+    border: none;
+    border-radius: 15px;
+
+    transition: background-color 0.1s ease-in-out, color 0.1s ease-in-out;
+
+    cursor: pointer;
+}
+
+.ChiSiamoButton:hover {
+    background-color: var(--brand-1);
+    color: var(--theme-light);
+}
+
+.ChiSiamoButton:active {
+    background-color: var(--theme-full);
+    color: var(--theme-mid);
+}
+
+.ChiSiamoContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    top: calc(var(--header-height) / 2);
+    height: calc((122vh / 2));
+    position: fixed;
+    width: 100%;
+    z-index: 4;
+}
+
+.ChiSiamoTop {
+    position: fixed;
+    z-index: 3;
+    display: flex;
+    overflow: hidden;
+    width: 100vw;
+    height: calc((122vh / 2) - 50% + 10px);
+    background-color: white;
+}
+
 /* Versione "responsiva" (mobile) del CSS */
 @media only screen and (max-width: 800px) {
     #Sidebar {
@@ -762,10 +854,32 @@ span.size-32 {
         animation: 0.6s ease-out SidebarINMobile;
     }
 
+    .ChiSiamoButtonContainer {
+        flex-direction: column;
+    }
+
+    .ChiSiamoButton {
+        width: 50vw;
+    }
+
     .EndForeground {
         height: 60vh;
         width: 90vw;
     }
+
+    .ChiSiamoContent {
+        gap: 20px;
+        width: 100%;
+    }
+
+    .ChiSiamoOverlay {
+        top: calc((122vh / 2) - 10%);
+    }
+    
+    .ChiSiamoTop {
+        height: calc((122vh / 2) - 10% + 10px);
+    }
+
 
     .EndTitle {
         font-size: 5vh;

@@ -162,6 +162,15 @@ let LeafletMap = {
 
         Helpers.replaceLocaleStrings();
     },
+    turnOffInteractions: function() {
+        map.dragging.disable();
+        map.touchZoom.disable();
+        map.doubleClickZoom.disable();
+        map.scrollWheelZoom.disable();
+        map.boxZoom.disable();
+        map.keyboard.disable();
+        if (map.tap) map.tap.disable();
+    },
     // Sposta la posizione utente avanti di una fermata
     proceedUserPos: function() {
         if(posIndex < currentTrip.stops.length-1) {
