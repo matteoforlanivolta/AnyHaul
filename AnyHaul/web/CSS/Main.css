@@ -750,7 +750,8 @@ span.size-32 {
     position: fixed;
     overflow: hidden;
     z-index: 3;
-    top: calc((122vh / 2) - 50%);
+    top: -20px;
+    height: 140%;
 }
 
 .ChiSiamoContent {
@@ -758,9 +759,8 @@ span.size-32 {
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    height: calc((122vh / 2));
+    height: calc((100vh / 2));
     position: fixed;
-    width: 50%;
     z-index: 4;
     gap: 10px;
 }
@@ -816,7 +816,6 @@ span.size-32 {
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    top: calc(var(--header-height) / 2);
     height: calc((122vh / 2));
     position: fixed;
     width: 100%;
@@ -829,7 +828,7 @@ span.size-32 {
     display: flex;
     overflow: hidden;
     width: 100vw;
-    height: calc((122vh / 2) - 50% + 10px);
+    height: calc((122vh / 2) - 45% + 10px);
     background-color: white;
 }
 
@@ -870,10 +869,6 @@ span.size-32 {
     .ChiSiamoContent {
         gap: 20px;
         width: 100%;
-    }
-
-    .ChiSiamoOverlay {
-        top: calc((122vh / 2) - 10%);
     }
     
     .ChiSiamoTop {

@@ -52,7 +52,12 @@ const StringKeys = {
     TripEnd: "TripEnd",
     Stops: "Stops",
     Preview: "Preview",
-    Ongoing: "Ongoing"
+    Ongoing: "Ongoing",
+    Checkout: "Checkout",
+    Cart: "Cart",
+    Slogan: "Slogan",
+    SignUp: "SignUp",
+    Login: "Login"
 };
 
 Object.freeze(StringKeys);

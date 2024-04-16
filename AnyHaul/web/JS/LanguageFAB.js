@@ -46,7 +46,7 @@ let LanguageFAB = {
 
                 var bandiera = document.createElement("img");
                 bandiera.className = "Bandiera";
-                bandiera.src ="Bandiere/" + Localization.getLocaleIds()[i] + ".svg";
+                bandiera.src = Helpers.getScriptPath() + "/Bandiere/" + Localization.getLocaleIds()[i] + ".svg";
 
                 var languageText = document.createTextNode(l);
                 

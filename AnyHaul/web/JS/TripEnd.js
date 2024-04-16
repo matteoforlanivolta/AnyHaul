@@ -31,7 +31,7 @@ let TripEnd = {
                 endTitle.innerText = Localization.getString(StringKeys.TripEnd);
                 endStops.innerText = currentStop + " " + Localization.getString(StringKeys.Stops);
             });
-            endDist.innerText = dist + " km";
+            endDist.innerText = dist.toFixed(2) + " km";
         }
 
         Helpers.replaceLocaleStrings();
