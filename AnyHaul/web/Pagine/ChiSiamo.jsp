@@ -5,7 +5,9 @@
         <title>AnyHaul</title>
         <link rel="icon" type="image/png" href="../Logo/IconaTrasparente.png"/>
 
+        <link rel="stylesheet" href="../CSS/Home.css">
         <link rel="stylesheet" href="../CSS/Main.css">
+
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         
         <script type="text/javascript" src="../JS/Helpers.js"></script>
@@ -63,7 +65,7 @@
             </div>
         </div>
         
-        <div onclick="LanguageFAB.showPopup()" id="LanguageFAB">
+        <div v2 onclick="LanguageFAB.showPopup()" id="LanguageFAB">
             <icon>translate</icon>
         </div>
 

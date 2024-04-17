@@ -816,7 +816,7 @@ span.size-32 {
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    height: calc((122vh / 2));
+    height: calc((100vh / 2));
     position: fixed;
     width: 100%;
     z-index: 4;
@@ -994,6 +994,7 @@ span.size-48 {
     transition: 0.2s ease-in-out;
     animation: 0.2s ease-in-out LangPopupIN;
 }
+
 .LangElem {
     font-size: 17px;
     display: flex;
