@@ -1,7 +1,9 @@
 #LanguageFAB[v2] {
+    left: unset !important;
+    top: unset !important;
     position: fixed !important;
-    top: calc(100vh - 7vh - 24px) !important; 
-    margin-bottom: 24px !important;
+    right: 10px !important;
+    bottom: 24px !important;
 }
 
 #LangPopup {
