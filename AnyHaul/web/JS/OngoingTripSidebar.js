@@ -8,8 +8,12 @@
 
 var setTrip;
 var storedView;
+var isOTSReady = false;
 
 let OngoingTripSidebar = {
+    isReady: function() {
+        return isOTSReady;
+    },
     checkHasProducts: function() {
         var payButton = document.getElementById("PayButton");
         if(currentTrip.stops[posIndex].products.length == 0) {
@@ -86,6 +90,8 @@ let OngoingTripSidebar = {
 
                 IconLoader.load();
                 Helpers.replaceLocaleStrings();
+
+                isOTSReady = true;
             }
         });
         console.log(trip);

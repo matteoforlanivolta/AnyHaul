@@ -821,6 +821,13 @@ span.size-32 {
     width: 100%;
     z-index: 4;
 }
+#Grabber {
+    width: 25%;
+    height: 5px;
+    border-radius: 30px;
+    background-color: var(--theme-mid);
+    align-self: center;
+}
 
 .ChiSiamoTop {
     position: fixed;

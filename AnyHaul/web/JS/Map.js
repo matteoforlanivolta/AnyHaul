@@ -125,7 +125,11 @@ let LeafletMap = {
             var stopContainer = document.createElement("div");
             stopContainer.className = "ContieniFermata";
 
-            stops.appendChild(stopContainer);
+            if(stop.name != "Hauler") {
+                stops.appendChild(stopContainer);
+            } else { 
+                
+            }
 
             var checkIcon = document.createElement("span");
             checkIcon.innerHTML = "distance";
@@ -256,6 +260,10 @@ let LeafletMap = {
                     });
                 }
 
+                if(trip.stops[i].name == "Hauler") {
+                    return undefined;
+                }
+                
                 return marker;
             },
             show: false

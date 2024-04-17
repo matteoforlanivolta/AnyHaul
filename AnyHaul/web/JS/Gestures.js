@@ -111,7 +111,19 @@ let Gestures = {
     resizeHandler: function() {
         // Se siamo in dimensione mobile, abilitare le gesture
         LanguageFAB.close();
+
+        var grabber = document.getElementById("Grabber");
+        if(grabber != undefined) {
+            grabber.remove();
+        }
+
         if(Helpers.isMobile()) {
+            grabber = document.createElement("div");
+            grabber.id = "Grabber";
+            grabber.innerHTML = "&nbsp;";
+
+            scrolledElement.insertBefore(grabber, scrolledElement.firstChild);
+
             console.log("isMobile");
             scrolledElement.addEventListener('touchstart', Gestures.touchStarted);
             scrolledElement.addEventListener('touchend', Gestures.touchEnded);

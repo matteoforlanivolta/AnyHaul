@@ -55,7 +55,7 @@
         <div class="ChiSiamoContainer">
             <div class="ChiSiamoContent">
                 <h1 class="ChiSiamoTitle">Any<span class="HeaderTitleHaul">Haul</span></h1>
-                <h3 locs="Slogan" class="ChiSiamoText">Anything you need, Anywhere you need it.</h3>
+                <h3 class="ChiSiamoText">Anything you need, Anywhere you need it.</h3>
                 <div class="ChiSiamoButtonContainer">
                     <button locs="SignUp" class="ChiSiamoButton">Sign Up</button>
                     <button locs="Login" class="ChiSiamoButton">Login</button>
