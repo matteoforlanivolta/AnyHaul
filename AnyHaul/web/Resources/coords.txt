@@ -2,9 +2,8 @@
 ("Hauler", 45.30155, 9.49235, false)
 ("Farmacia Comunale 5", 45.30223, 9.48604, false)
 {
-    "Banane"
-    "Fanum Tax"
-    "Rizzler Juice"
+    "Tachipirina 1000mg Supposte"
+    "Ventolin 100mcg"
 }
 ("Via Dossenina, 3", 45.30592, 9.49465, false)
 
@@ -12,9 +11,9 @@
 ("Hauler", 45.30155, 9.49235, false)
 ("Penny Market", 45.30445, 9.49788, false)
 {
-    "Banane"
-    "Fanum Tax"
-    "Rizzler Juice"
+    "Baguette"
+    "Coca-Cola Zero 1L"
+    "Air Action Vigorsol"
 }
 ("Via Giovanni XXIII, 9", 45.30336, 9.49852, false)
 
@@ -22,15 +21,14 @@
 ("Hauler", 45.30155, 9.49235, false)
 ("Farmacia Comunale 4", 45.30695, 9.49564, false)
 {
-    "Banane"
-    "Fanum Tax"
-    "Rizzler Juice"
+    "ZzzQuil"
+    "Vitamina D3 2000 UI"
 }
 ("Carrefour Express", 45.30916, 9.49797, false)
 {
-    "Banane"
-    "Fanum Tax"
-    "Rizzler Juice"
+    "Besciamella Chef 500ml"
+    "Sfoglie Giovanni Rana 12 Sfoglie"
+    "Fusilli Barilla N.98"
 }
 ("V.le Trento Trieste, 35", 45.30884, 9.5004, false)
 
@@ -38,13 +36,63 @@
 ("Hauler", 45.30155, 9.49235, false)
 ("Carrefour Market", 45.30306, 9.50799, false)
 {
-    "Banane"
-    "Fanum Tax"
-    "Rizzler Juice"
+    "Nutella 600g"
+    "Gran Pesto Tigullio"
+    "Spaghetti Barilla N.5"
+    "Formaggio Gratt. Ferrari Grana Padano"
 }
 ("V.le Italia, 109", 45.29665, 9.51469, false)
 
 ["Demo 5"]
+("Hauler", 45.30155, 9.49235, false)
+("Panetteria La Barca", 45.31694, 9.50698, false)
+{
+    "x2 Focaccia"
+    "Pizzetta"
+}
+("C.so Adda, 18", 45.31584, 9.50554, false)
+
+["Demo 6"]
+("Hauler", 45.30155, 9.49235, false)
+("Panetteria La Barca", 45.31694, 9.50698, false)
+{
+    "Banane"
+    "Fanum Tax"
+    "Rizzler Juice"
+}
+("C.so Adda, 18", 45.31584, 9.50554, false)
+
+["Demo 7"]
+("Hauler", 45.30155, 9.49235, false)
+("Panetteria La Barca", 45.31694, 9.50698, false)
+{
+    "Banane"
+    "Fanum Tax"
+    "Rizzler Juice"
+}
+("C.so Adda, 18", 45.31584, 9.50554, false)
+
+["Demo 8"]
+("Hauler", 45.30155, 9.49235, false)
+("Panetteria La Barca", 45.31694, 9.50698, false)
+{
+    "Banane"
+    "Fanum Tax"
+    "Rizzler Juice"
+}
+("C.so Adda, 18", 45.31584, 9.50554, false)
+
+["Demo 9"]
+("Hauler", 45.30155, 9.49235, false)
+("Panetteria La Barca", 45.31694, 9.50698, false)
+{
+    "Banane"
+    "Fanum Tax"
+    "Rizzler Juice"
+}
+("C.so Adda, 18", 45.31584, 9.50554, false)
+
+["Demo 10"]
 ("Hauler", 45.30155, 9.49235, false)
 ("Panetteria La Barca", 45.31694, 9.50698, false)
 {
