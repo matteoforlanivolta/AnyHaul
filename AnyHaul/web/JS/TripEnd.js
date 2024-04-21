@@ -7,7 +7,7 @@
 
 let TripEnd = {
     end: function() {
-        location.href = "./";
+        location.href = "./mapview.jsp";
     },
     init: function(trip, currentStop, dist, aborted) {
         var endStops = document.getElementById("EndStops");
