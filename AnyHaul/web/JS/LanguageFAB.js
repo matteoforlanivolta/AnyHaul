@@ -30,7 +30,9 @@ let LanguageFAB = {
 
         // :D gonna kms
         if(!isfabopen) {
+            console.log(fabelem);
             var style = getComputedStyle(fabelem);
+            console.log(style);
 
             console.log("fab top: " + style.top + "\n100vh/2: " + Helpers.getVh(100)/2);
     

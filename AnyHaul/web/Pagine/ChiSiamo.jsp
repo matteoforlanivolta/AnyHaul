@@ -67,10 +67,6 @@
                 </div>
             </div>
         </div>
-        
-        <div v2 onclick="LanguageFAB.showPopup()" id="LanguageFAB">
-            <icon>translate</icon>
-        </div>
 
         <div id="map"></div>
     </body>

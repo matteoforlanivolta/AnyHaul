@@ -786,6 +786,12 @@ span.size-32 {
 }
 
 .ChiSiamoButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-decoration: none;
+    
     width: 20vw;
     height: 5vh;
 
