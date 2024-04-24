@@ -301,7 +301,7 @@ let LeafletMap = {
         // Caricamento standard della mappa
         map = L.map('map', {
             zoomControl: false
-        }).setView([45.301075, 9.4165986], 13);
+        }).setView([45.3138, 9.5032], 13);
 
         // Caricamento delle tile da StadiaMaps (stile osm_bright)
         L.tileLayer('https://tiles.stadiamaps.com/tiles/osm_bright/{z}/{x}/{y}{r}.{ext}', {

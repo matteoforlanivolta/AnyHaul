@@ -28,8 +28,9 @@ let TripEnd = {
             });
         } else {
             Localization.waitForLocale((ls, lv) => {
+                console.log(currentStop);
                 endTitle.innerText = Localization.getString(StringKeys.TripEnd);
-                endStops.innerText = currentStop + " " + Localization.getString(StringKeys.Stops);
+                endStops.innerText = (currentStop-1) + " " + Localization.getString(StringKeys.Stops);
             });
             endDist.innerText = dist.toFixed(2) + " km";
         }

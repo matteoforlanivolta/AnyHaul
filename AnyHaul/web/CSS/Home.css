@@ -96,3 +96,21 @@ div#InfoPane h1 {
         transform: translateY(0);
     }
 }
+
+@media only screen and (max-width: 800px) {
+    #InfoPane {
+        padding-top: 10px;
+        padding-bottom: 10px;
+        gap: 10px;
+        height: fit-content;
+    }
+
+    .PersonButton {
+        height: 45px;
+    }
+    
+    .PersonButton:hover {
+        background-color: var(--brand-5);
+        height: calc(45px * 1.5);
+    }
+}
