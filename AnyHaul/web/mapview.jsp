@@ -1,6 +1,9 @@
+<!-- Importo librerie necessarie -->
 <%@page import="java.util.ArrayList"%>
+<!-- Classe per i viaggi -->
 <%@page import="anyhaul.CoordTrip"%>
 <%@page import="java.util.List"%>
+<!-- Classe per interpretare il file coords.txt -->
 <%@page import="anyhaul.CoordParser"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
@@ -43,6 +46,7 @@
         <header></header>
         <sidebar>
             <div id="sidebar-content">
+                <!-- Blocco JSP, lettura dei dati necessari -->
                 <%
                     // Lettura e parsing del file delle fermate
                     String path = application.getRealPath("/");
@@ -59,6 +63,7 @@
                     var trips = JSON.parse("<%=tripJSONs %>");
                     console.log(trips);
                 </script>
+                <!-- Loop For, per ogni viaggio inserisco un tasto nella pagina -->
                 <% for(int i = 0; i < trips.size(); i++) { %>
                 <div onclick="TripSidebar.load(trips[<%=i %>])" id="Richieste">
                     <p id="RichiesteTitle"><%=trips.get(i).getName() %></p>
@@ -66,6 +71,7 @@
                 <% } %>
             </div>
         </sidebar>
+        <!-- Tasto fluttuante per cambiare la lingua -->
         <div onclick="LanguageFAB.showPopup()" id="LanguageFAB">
             <icon>translate</icon>
         </div>

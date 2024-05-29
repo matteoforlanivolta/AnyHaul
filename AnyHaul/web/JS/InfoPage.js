@@ -1,3 +1,10 @@
+// AnyHaul
+//
+// InfoPage.js
+// Creato 21/04/2024
+//
+// Script per gestire la pagina "Chi Siamo"
+
 var startY; 
 var endY;
 
